@@ -29,6 +29,7 @@ const MAX_WIDTH = {
   'project/laferrari.png': 800,
   'project/kanagawa.png': 800,
   'project/elsewhere.png': 800,
+  'project/hand-vision.png': 1200,
   _default: 1600,
 };
 

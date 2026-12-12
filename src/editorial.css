@@ -369,7 +369,7 @@ a {
   padding: 8%;
 }
 [data-project="showup"] {
-  --project-bg: #bdd7c2;
+  --project-bg: #137945;
 }
 [data-project="stackpilot"] {
   --project-bg: #382855;
@@ -387,7 +387,7 @@ a {
   --project-bg: #c4d8cf;
 }
 [data-project="align"] {
-  --project-bg: #00071a;
+  --project-bg: #2563eb;
 }
 [data-project="chatbot"] {
   --project-bg: #35383b;
@@ -397,6 +397,9 @@ a {
 }
 [data-project="dataco"] {
   --project-bg: #ae7440;
+}
+[data-project="hand-vision"] {
+  --project-bg: #1b2b3c;
 }
 [data-project="elsewhere"] {
   --project-bg: #263b4b;
@@ -774,9 +777,6 @@ a {
 .project-group-heading h2 { font-size: clamp(30px, 3.5vw, 48px); font-weight: 400; line-height: 1.1; letter-spacing: -.055em; }
 .project-group-heading p { max-width: 480px; font-size: 16px; line-height: 1.65; color: var(--muted); }
 .project-group .project-partner { display: block; font-size: 14px; color: var(--muted); }
-.project-group--client .work-caption { flex-wrap: wrap; }
-.project-group--client .work-caption h3 { flex-basis: 100%; }
-.project-group--client .work-kind { display: none; }
 .work-depth { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--blue); font-size: 15px; }
 .work-date { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 /* Sky blue sampled from Alur's project screenshot. */

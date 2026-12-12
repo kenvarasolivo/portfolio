@@ -241,6 +241,10 @@ export const translations = {
     en: 'Finds companies hiring around Aachen, digs out their real contact details, and hands the team a HubSpot-ready file - three minutes instead of an afternoon.',
     de: 'Findet Unternehmen, die rund um Aachen einstellen, ermittelt echte Kontaktdaten und liefert dem Team eine HubSpot-fertige Datei - drei Minuten statt eines Nachmittags.',
   },
+  'work.hand-vision.body': {
+    en: 'A webcam experiment that lets you control visual effects with hand gestures.',
+    de: 'Ein Webcam-Experiment, bei dem du visuelle Effekte mit Handgesten steuerst.',
+  },
   'work.elsewhere.body': {
     en: "An atlas of the world's great cities, ranked and told through their own photography.",
     de: 'Ein Atlas der großen Städte der Welt - gerankt und durch ihre eigene Fotografie erzählt.',
