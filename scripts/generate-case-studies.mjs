@@ -14,6 +14,12 @@ for (const study of studies) {
   const project = study.project || study.id;
   const period = projectDates[project];
   const isCaseStudy = Boolean(study.steps);
+  const hasFacts = Boolean(study.stack && study.team && study.scope);
+  const hasProblem = Boolean(study.problemTitle && study.problem);
+  const hasWorkflow = Boolean(study.steps?.length);
+  const hasContributions = Boolean(study.contributions?.length);
+  const hasEngineering = Boolean(study.engineeringTitle && study.engineering);
+  const readKey = isCaseStudy ? 'study.read' : 'study.readOverview';
   const title = `${study.name} ${isCaseStudy ? 'case study' : 'project overview'} | Kenvara Solivo`;
   const nextStudy = studies.find(({ file }) => file === study.next);
   const nextLabel = nextStudy?.steps ? 'study.next' : 'study.nextProject';
@@ -59,26 +65,26 @@ ${header}
         <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
         <div class="study-intro">
           <div><h1>${study.name}</h1>${text('role', 'p', 'class="case-role"')}<p class="case-date"><time datetime="${period.datetime}" data-i18n="date.${project}">${escape(period.en)}</time></p></div>
-          <div>${text('lede', 'p', 'class="case-lede"')}${text('summary', 'p', 'class="case-summary"')}${isCaseStudy ? '<a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>' : ''}</div>
+          <div>${text('lede', 'p', 'class="case-lede"')}${text('summary', 'p', 'class="case-summary"')}${hasProblem ? `<a class="case-button case-button-primary" href="#story" data-i18n="${readKey}">${escape(studyTranslations[readKey].en)}</a>` : ''}</div>
         </div>
         <figure class="study-cover">
           <img src="images/project/${study.image}.webp" width="1600" height="786" alt="${study.name} project overview" fetchpriority="high" decoding="async" />
           ${text('caption', 'figcaption')}
         </figure>
-      </section>${isCaseStudy ? `
+      </section>${hasFacts ? `
       <section class="case-facts" aria-label="Project facts">
         <div class="case-container case-facts-grid">
           <div><span data-i18n="study.team">Context</span>${text('team', 'strong')}</div>
           <div><span data-i18n="case.scope">Scope</span>${text('scope', 'strong')}</div>
           <div><span data-i18n="case.stack">Built with</span><strong>${escape(study.stack)}</strong></div>
         </div>
-      </section>
+      </section>` : ''}${hasProblem ? `
       <section class="case-story" id="story">
         <div class="case-container case-story-grid">
           <div>${text('problemTitle', 'h2')}</div>
           <div class="case-story-copy">${text('problem')}</div>
         </div>
-      </section>
+      </section>` : ''}${hasWorkflow ? `
       <section class="study-workflow" aria-labelledby="workflow-heading">
         <div class="case-container">
           ${text('workflowTitle', 'h2', 'id="workflow-heading"')}
@@ -91,18 +97,18 @@ ${header}
             </div>
           </div>
         </div>
-      </section>
+      </section>` : ''}${hasContributions ? `
       <section class="study-contributions">
         <div class="case-container">
           ${text('contributionTitle', 'h2')}
           <div class="study-contribution-list">${contributions}
           </div>
         </div>
-      </section>
+      </section>` : ''}${hasEngineering ? `
       <section class="case-story study-engineering">
         <div class="case-container">
-          <div class="case-story-grid"><div>${text('engineeringTitle', 'h2')}</div><div class="case-story-copy">${text('engineering')}</div></div>
-          <ol class="study-architecture" aria-label="Architecture overview">${study.architecture.map((node, index) => `<li data-i18n="study.${study.id}.architecture${index}">${escape(node.en)}</li>`).join('')}</ol>
+          <div class="case-story-grid"><div>${text('engineeringTitle', 'h2')}</div><div class="case-story-copy">${text('engineering')}</div></div>${study.architecture?.length ? `
+          <ol class="study-architecture" aria-label="Architecture overview">${study.architecture.map((node, index) => `<li data-i18n="study.${study.id}.architecture${index}">${escape(node.en)}</li>`).join('')}</ol>` : ''}
         </div>
       </section>` : ''}
       <section class="case-close">

@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Alur Sekolah project overview | Kenvara Solivo</title>
-    <meta name="description" content="Alur Sekolah is a platform for teachers and families at Indonesian schools, currently in development." />
+    <meta name="description" content="Alur Sekolah is a closed school platform for Indonesian schools, combining classroom workflows, family communication, and teacher-approved AI tools. Currently in development." />
     <meta property="og:title" content="Alur Sekolah project overview | Kenvara Solivo" />
-    <meta property="og:description" content="Alur Sekolah is a platform for teachers and families at Indonesian schools, currently in development." />
+    <meta property="og:description" content="Alur Sekolah is a closed school platform for Indonesian schools, combining classroom workflows, family communication, and teacher-approved AI tools. Currently in development." />
     <meta property="og:type" content="article" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/editorial.css" />
@@ -52,16 +52,58 @@
         <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
         <div class="study-intro">
           <div><h1>Alur Sekolah</h1><p data-i18n="study.alur.role" class="case-role">Team project · In development</p><p class="case-date"><time datetime="2026" data-i18n="date.alur">2026</time></p></div>
-          <div><p data-i18n="study.alur.lede" class="case-lede">School and home, connected.</p><p data-i18n="study.alur.summary" class="case-summary">A platform for teachers and families at Indonesian schools.</p></div>
+          <div><p data-i18n="study.alur.lede" class="case-lede">School and home, connected.</p><p data-i18n="study.alur.summary" class="case-summary">A closed platform for Indonesian schools (kindergarten through grade 9) that brings classroom workflows, family updates, and teacher-approved AI tools into one place.</p><a class="case-button case-button-primary" href="#story" data-i18n="study.readOverview">Explore the overview</a></div>
         </div>
         <figure class="study-cover">
           <img src="images/project/alurssekolah.webp" width="1600" height="786" alt="Alur Sekolah project overview" fetchpriority="high" decoding="async" />
           <figcaption data-i18n="study.alur.caption">A preview of the Alur Sekolah website.</figcaption>
         </figure>
       </section>
+      <section class="case-facts" aria-label="Project facts">
+        <div class="case-container case-facts-grid">
+          <div><span data-i18n="study.team">Context</span><strong data-i18n="study.alur.team">Team project · In development</strong></div>
+          <div><span data-i18n="case.scope">Scope</span><strong data-i18n="study.alur.scope">Product direction · UX/UI · Full-stack web</strong></div>
+          <div><span data-i18n="case.stack">Built with</span><strong>React · TypeScript · FastAPI · PostgreSQL · Expo · Keycloak</strong></div>
+        </div>
+      </section>
+      <section class="case-story" id="story">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="study.alur.problemTitle">One private space for school and home.</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.alur.problem">Many Indonesian schools still split daily communication, attendance, assignments, and grades across informal chat groups and paper records. Alur Sekolah replaces that fragmentation with a closed platform per school for teachers, administrators, parents, and students. It is designed around child privacy, clear role boundaries, and no ads or student rankings.</p></div>
+        </div>
+      </section>
+      <section class="study-contributions">
+        <div class="case-container">
+          <h2 data-i18n="study.alur.contributionTitle">Core features.</h2>
+          <div class="study-contribution-list">
+            <article>
+              <h3 data-i18n="study.alur.contribution0.title">Classroom and family workflows</h3>
+              <p data-i18n="study.alur.contribution0.body">Teachers manage class rosters, attendance, timetables, assignments, grades, report cards, and class photo stories. Parents follow their child’s school day and message teachers inside moderated, school-scoped channels.</p>
+            </article>
+            <article>
+              <h3 data-i18n="study.alur.contribution1.title">Teacher AI tools with approval gates</h3>
+              <p data-i18n="study.alur.contribution1.body">Built-in AI assistants help teachers draft lesson presentations, question sets, lesson plans, quiz summaries, and semester progress stories from uploaded PDFs or class records. AI only drafts: teachers review, edit, and approve each step before anything reaches students or parents, and student names are stripped before model calls.</p>
+            </article>
+            <article>
+              <h3 data-i18n="study.alur.contribution2.title">Age-appropriate student learning</h3>
+              <p data-i18n="study.alur.contribution2.body">Primary and junior-high students access tasks, quizzes, shared grades, and self-paced practice aligned with the Indonesian curriculum. Younger kindergarten children have a separate, parent-guided play mode with gentle learning games.</p>
+            </article>
+            <article>
+              <h3 data-i18n="study.alur.contribution3.title">Closed school governance and privacy</h3>
+              <p data-i18n="study.alur.contribution3.body">Administrators manage foundations, schools, classes, and onboarding invitations. Child accounts require parental consent, photo sharing respects parent consent flags, and families can export their child’s records.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="case-story study-engineering">
+        <div class="case-container">
+          <div class="case-story-grid"><div><h2 data-i18n="study.alur.engineeringTitle">Tech stack and architecture.</h2></div><div class="case-story-copy"><p data-i18n="study.alur.engineering">A single FastAPI modular monolith serves both the React and TypeScript web workspace (built with Vite and TanStack Query) and the React Native Expo mobile app through OpenAPI-generated TypeScript clients. PostgreSQL isolates each school foundation in its own database schema managed with Atlas migrations. Keycloak handles authentication, files upload directly to S3-compatible object storage via presigned URLs, and background workers run asynchronous AI drafting jobs.</p></div></div>
+          <ol class="study-architecture" aria-label="Architecture overview"><li data-i18n="study.alur.architecture0">React web / Expo mobile</li><li data-i18n="study.alur.architecture1">FastAPI + Keycloak</li><li data-i18n="study.alur.architecture2">PostgreSQL (per-tenant)</li><li data-i18n="study.alur.architecture3">S3 storage + AI workers</li></ol>
+        </div>
+      </section>
       <section class="case-close">
         <div class="case-container case-close-grid">
-          <div><h2 data-i18n="study.alur.statusTitle">My contribution</h2><p data-i18n="study.alur.status">I lead product and design direction and build the full-stack web app with the team.</p></div>
+          <div><h2 data-i18n="study.alur.statusTitle">My contribution and status</h2><p data-i18n="study.alur.status">Alur Sekolah is actively in development with the team. I lead product and design direction and build the full-stack web application alongside the shared backend, turning complex school workflows and AI drafting tools into a clear interface for teachers and families.</p></div>
           <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="fh-chatbot.html">FH Aachen Chatbot ↗</a></aside>
         </div>
       </section>
