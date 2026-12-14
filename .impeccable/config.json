@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T11:05:08.104Z",
+        "reason": "Claude verified: .approach-section has padding-block 100px (64px mobile) in src/editorial.css; detector does not read padding-block (scratch test flags padding-block:100px as flush on all sides)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-14T11:09:40.558Z",
+        "reason": "user confirmed: prefers Inter (bolder, more rigid) after trying Schibsted Grotesk"
+      }
+    ]
+  }
+}

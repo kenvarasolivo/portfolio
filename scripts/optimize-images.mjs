@@ -25,6 +25,7 @@ const IMAGES_DIR = path.resolve('public/images');
 // carousel cards are 360px; the portrait column caps at 384px.
 const MAX_WIDTH = {
   'formalken.png': 900,
+  'kenportrait.JPG': 900,
   'project/cinescope.png': 800,
   'project/laferrari.png': 800,
   'project/kanagawa.png': 800,
