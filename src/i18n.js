@@ -229,6 +229,10 @@ export const translations = {
     en: 'Tracks the stocks you follow and refreshes itself every trading day, on its own.',
     de: 'Verfolgt deine Aktien und aktualisiert sich an jedem Handelstag von selbst.',
   },
+  'work.almanac.body': {
+    en: 'A notes app I built for myself - it works offline, links notes to each other, and shows how they connect in a graph.',
+    de: 'Eine Notiz-App, die ich für mich selbst gebaut habe - sie funktioniert offline, verknüpft Notizen miteinander und zeigt ihre Verbindungen als Graph.',
+  },
   'work.dataco.body': {
     en: "180,000 supply-chain orders you can slice any way you like, to see what's actually driving profit.",
     de: '180.000 Lieferketten-Bestellungen, beliebig filterbar - um zu sehen, was den Gewinn wirklich treibt.',

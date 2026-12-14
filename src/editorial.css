@@ -410,6 +410,9 @@ a {
 [data-project="liftide"] {
   --project-bg: #080705;
 }
+[data-project="almanac"] {
+  --project-bg: #dfe6ec;
+}
 [data-project="fujinohana"] {
   --project-bg: #6d2422;
 }

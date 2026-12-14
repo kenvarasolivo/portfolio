@@ -15,6 +15,7 @@ export const projectDates = {
   liftide: { datetime: '2026', en: '2026', de: '2026' },
   watchflow: { datetime: '2026', en: '2026', de: '2026' },
   dataco: { datetime: '2026', en: '2026', de: '2026' },
+  almanac: { datetime: '2026', en: '2026', de: '2026' },
   vocmel: { datetime: '2026', en: '2026', de: '2026' },
   fujinohana: { datetime: '2026', en: '2026', de: '2026' },
   igta: { datetime: '2026', en: '2026', de: '2026' },
@@ -32,6 +33,6 @@ export const projectDateTranslations = Object.fromEntries(
 // First four explicitly ordered by Ken; the remainder by latest repository work.
 export const projectLatestOrder = [
   'robustabgabe', 'alur', 'meridian', 'showup', 'hand-vision', 'align', 'fluen', 'liftide',
-  'stackpilot', 'vocmel', 'questime', 'chattrolley', 'elsewhere', 'watchflow',
+  'almanac', 'stackpilot', 'vocmel', 'questime', 'chattrolley', 'elsewhere', 'watchflow',
   'cinescope', 'laferrari', 'fujinohana', 'igta', 'dataco', 'kanagawa', 'chatbot',
 ];
