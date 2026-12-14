@@ -245,6 +245,10 @@ export const translations = {
     en: 'Finds companies hiring around Aachen, digs out their real contact details, and hands the team a HubSpot-ready file - three minutes instead of an afternoon.',
     de: 'Findet Unternehmen, die rund um Aachen einstellen, ermittelt echte Kontaktdaten und liefert dem Team eine HubSpot-fertige Datei - drei Minuten statt eines Nachmittags.',
   },
+  'work.swarm.body': {
+    en: 'A browser .io game where you steer a school of fish and grow it into a living hurricane.',
+    de: 'Ein .io-Browserspiel, in dem du einen Fischschwarm steuerst und ihn zu einem lebendigen Hurrikan wachsen lässt.',
+  },
   'work.hand-vision.body': {
     en: 'A webcam experiment that lets you control visual effects with hand gestures.',
     de: 'Ein Webcam-Experiment, bei dem du visuelle Effekte mit Handgesten steuerst.',

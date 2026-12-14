@@ -378,7 +378,7 @@ a {
   --project-bg: #8bcbe8;
 }
 [data-project="meridian"] {
-  --project-bg: #b4c5d5;
+  --project-bg: #d3c7ff;
 }
 [data-project="questime"] {
   --project-bg: #1746b7;
@@ -397,6 +397,9 @@ a {
 }
 [data-project="dataco"] {
   --project-bg: #ae7440;
+}
+[data-project="swarm"] {
+  --project-bg: #0b3a40;
 }
 [data-project="hand-vision"] {
   --project-bg: #1b2b3c;
@@ -782,8 +785,8 @@ a {
 .project-group .project-partner { display: block; font-size: 14px; color: var(--muted); }
 .work-depth { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--blue); font-size: 15px; }
 .work-date { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-/* Sky blue sampled from Alur's project screenshot. */
-[data-project="alur"] { --project-bg: #5b9ee2; }
+/* Alur's brand navy ("School Ink Navy"). */
+[data-project="alur"] { --project-bg: #16264a; }
 .archive-grid .work-caption { flex-wrap: wrap; }
 @media (max-width: 650px) {
   .project-group { margin-top: 56px; }

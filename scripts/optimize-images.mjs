@@ -30,6 +30,7 @@ const MAX_WIDTH = {
   'project/kanagawa.png': 800,
   'project/elsewhere.png': 800,
   'project/hand-vision.png': 1200,
+  'project/swarm.io.png': 1200,
   _default: 1600,
 };
 
