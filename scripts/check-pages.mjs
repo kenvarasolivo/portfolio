@@ -19,7 +19,7 @@ for (const file of files) {
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|\/)/.test(href)) continue;
     const relative = href.split('#')[0];
-    const local = relative ? path.resolve(relative.startsWith('images/') ? 'public' : path.dirname(file), relative) : path.resolve(file);
+    const local = relative ? path.resolve(relative.startsWith('images/') || relative.endsWith('.pdf') ? 'public' : path.dirname(file), relative) : path.resolve(file);
     try {
       await access(local);
       const fragment = href.split('#')[1];

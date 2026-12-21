@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Archive | Kenvara Solivo</title>
+    <title>Projects | Kenvara Solivo</title>
     <meta
       name="description"
       content="Full-stack products, Applied AI work, collaborations, and visual experiments by Kenvara Solivo."
     />
-    <meta property="og:title" content="Archive | Kenvara Solivo" />
+    <meta property="og:title" content="Projects | Kenvara Solivo" />
     <meta
       property="og:description"
       content="Full-stack products, Applied AI work, collaborations, and visual experiments by Kenvara Solivo."
@@ -36,9 +36,9 @@
       <nav class="shell nav-inner" aria-label="Primary">
         <a class="wordmark" href="index.html">kenvarasolivo<span class="wordmark-dot" aria-hidden="true"></span></a>
         <div class="nav-pages">
-          <a href="index.html" data-i18n="edit.main">Main</a
+          <a href="index.html" data-i18n="edit.main">Home</a
           ><a href="projects.html" aria-current="page" data-i18n="edit.archive"
-            >Archive</a
+            >Projects</a
           ><a href="about.html" data-i18n="nav.aboutMe">About me</a>
         </div>
         <div class="nav-end">
@@ -53,7 +53,7 @@
               DE
             </button>
           </div>
-          <a class="nav-contact" href="#contact" aria-label="Contact">↗</a>
+          <a class="nav-contact" href="#contact" data-i18n="case.contact">Contact</a>
         </div>
       </nav>
     </header>
@@ -61,7 +61,7 @@
       <section class="shell archive-section">
         <div class="page-intro">
 
-          <h1 data-i18n="edit.archive">Archive</h1>
+          <h1 data-i18n="edit.archive">Projects</h1>
           <p data-i18n="groups.intro">Browse team projects, university work, independent projects, and experiments.</p>
         </div>
         <div class="archive-sort" data-project-sort hidden role="group" aria-label="Sort projects">
@@ -99,25 +99,17 @@
           >
             <a href="show-up.html" class="flex flex-1 flex-col"
               ><div class="work-image work-image--products">
-                <img
-                  src="images/project/showup.webp"
-                  alt="Show Up social app preview"
-                  loading="lazy"
-                  decoding="async"
-                /><span class="image-arrow" aria-hidden="true">↗</span>
+                <div class="plan-preview">
+                  <img src="images/project/tour-discover.webp" alt="Show Up discovery map in Aachen" loading="lazy" />
+                  <img src="images/project/tour-activity.webp" alt="Show Up activity feed" loading="lazy" />
+                </div><span class="image-arrow" aria-hidden="true">↗</span>
               </div>
               <div class="work-caption">
                 <h3>Show Up</h3>
-                <span class="work-kind" data-i18n="edit.cat.products"
-                  >Products</span
-                >
+                <span class="work-kind" data-i18n="kind.showup">Social app</span>
               </div><p class="work-date"><time datetime="2026-07" data-i18n="date.showup">Jul 2026 – Present</time></p>
               <div class="work-description">
-                <p data-i18n="work.showup.body">
-                  A social app for discovering plans and meeting people
-                  offline. Built with a small team, with my work spanning
-                  product, UX, and full-stack development.
-                </p><span class="work-depth" data-i18n="study.case">Case study ↗</span>
+                <p data-i18n="work.showup.body">Discover local plans and meet people offline. I helped shape the experience, build the frontend and backend, and deploy the app with a small team.</p><span class="work-depth" data-i18n="study.case">Case study ↗</span>
               </div></a
             >
           </article></div>
@@ -197,15 +189,13 @@
               </div>
               <div class="work-caption">
                 <h3>Meridian</h3>
-                <span class="work-kind" data-i18n="edit.cat.products"
-                  >Products</span
-                >
+                <span class="work-kind" data-i18n="kind.meridian">Developer tools</span>
               </div><p class="work-date"><time datetime="2026" data-i18n="date.meridian">2026</time></p>
               <div class="work-description">
                 <p data-i18n="work.meridian.body">
                   A codebase explorer prototype with interactive architecture maps,
                   source walkthroughs, and dependency tracing.
-                </p>
+                </p><span class="work-depth" data-i18n="work.demo">Live demo ↗</span>
               </div></a
             >
           </article>
@@ -363,7 +353,7 @@
               <a href="https://chronos-eight-xi.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
                 <div class="work-image work-image--products">
                   <img src="images/project/chronos.webp" alt="Chronos daily view with scheduled tasks and a habit tracker" loading="lazy" decoding="async" />
-                  <span class="image-arrow" aria-hidden="true">?</span>
+                  <span class="image-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="work-caption">
                   <h3>Chronos</h3>
@@ -414,7 +404,7 @@
             <a href="chattrolley.html" class="flex flex-1 flex-col"
               ><div class="work-image work-image--ai">
                 <img
-                  src="images/project/chattrolley.webp"
+                  src="images/project/chat-window.webp"
                   alt="Chattrolley - business-specific AI assistant preview"
                   loading="lazy"
                   decoding="async"
@@ -422,14 +412,10 @@
               </div>
               <div class="work-caption">
                 <h3>Chattrolley</h3>
-                <span class="work-kind" data-i18n="edit.cat.ai">Ai</span>
+                <span class="work-kind" data-i18n="kind.chattrolley">AI commerce</span>
               </div><p class="work-date"><time datetime="2026" data-i18n="date.chattrolley">2026</time></p>
               <div class="work-description">
-                <p data-i18n="work.chattrolley.body">
-                  Specialized AI assistants for small and medium businesses,
-                  grounded in their own product data to answer customer
-                  questions and recommend relevant products.
-                </p><span class="work-depth" data-i18n="study.case">Case study ↗</span>
+                <p data-i18n="work.chattrolley.body">An AI shopping assistant for small and medium businesses. It uses each shop’s catalog and checks stock before showing recommendations.</p><span class="work-depth" data-i18n="study.case">Case study ↗</span>
               </div></a
             >
           </article>
@@ -758,7 +744,7 @@
               <a href="https://jakarta-2099.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
                 <div class="work-image work-image--play">
                   <img src="images/project/2099.webp" alt="Jakarta 2099 rooftop overlooking the city at night" loading="lazy" decoding="async" />
-                  <span class="image-arrow" aria-hidden="true">?</span>
+                  <span class="image-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="work-caption">
                   <h3>Jakarta 2099</h3>
@@ -774,7 +760,7 @@
               <a href="https://solara-sun-city.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
                 <div class="work-image work-image--play">
                   <img src="images/project/solara.webp" alt="Solara overlooking a sunlit city built among giant trees" loading="lazy" decoding="async" />
-                  <span class="image-arrow" aria-hidden="true">?</span>
+                  <span class="image-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="work-caption">
                   <h3>Solara</h3>
@@ -803,7 +789,7 @@
           ><span aria-hidden="true">↗</span></a
         >
         <div class="contact-bottom">
-          <p data-i18n="contact.body">I'm open to Product Engineering roles combining full-stack development, UI/UX, and Applied AI. If my work fits your team, I'd be glad to talk. Email or LinkedIn, whichever is easier.</p>
+          <p data-i18n="contact.body">I'm open to software engineering roles in full-stack development and Applied AI. If my work fits your team, I'd love to hear from you.</p>
           <div class="contact-links">
             <a href="mailto:kenvara.solivo@gmail.com"
               >kenvara.solivo@gmail.com ↗</a

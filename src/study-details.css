@@ -70,3 +70,11 @@
   .study-architecture li { justify-content: space-between; }
   .study-architecture li:not(:last-child)::after { content: '↓'; }
 }
+
+@media (max-width: 900px) {
+  .workflow-ready .workflow-controls:has(> :last-child:nth-child(3)),
+  .workflow-map:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .workflow-controls:has(> :last-child:nth-child(3)) button { padding: 10px; overflow-wrap: anywhere; }
+  .workflow-controls:has(> :last-child:nth-child(3)) .workflow-indicator { display: none; }
+  .workflow-map:has(> :last-child:nth-child(3)) { display: none; }
+}

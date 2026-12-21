@@ -223,10 +223,11 @@ a {
 .nav-contact {
   display: grid;
   place-items: center;
-  width: 44px;
+  padding-inline: 16px;
   height: 44px;
   border: 0;
-  font-size: 19px;
+  font-size: 14px;
+  font-weight: 600;
   transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
 }
 .nav-contact:focus-visible {
@@ -1122,9 +1123,8 @@ a {
     gap: 8px;
   }
   .nav-contact {
-    width: 44px;
-    height: 44px;
-    font-size: 19px;
+    padding-inline: 10px;
+    font-size: 13px;
   }
   .hero {
     padding-top: 30px;
@@ -1425,16 +1425,18 @@ p { text-wrap: pretty; }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 32px; }
 .hero-role { margin-bottom: 32px; font-size: 14px; line-height: 1.5; color: var(--blue); }
 .hero h1 { margin-bottom: 36px; font-size: clamp(56px, 6.2vw, 112px); line-height: 1.02; letter-spacing: -.06em; }
-.hero-disciplines { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .hero h2 { font-size: clamp(28px, 2.7vw, 40px); line-height: 1.12; }
 .hero-description { margin-top: 24px; max-width: 48ch; font-size: 16px; line-height: 1.65; color: var(--ink); }
 .hero-portrait { min-height: 0; }
 .text-link { min-height: 44px; border: 0; font-size: 15px; font-weight: 500; gap: 16px; }
 .text-link:hover { gap: 20px; }
-.hero .primary-action { margin-top: 32px; min-height: 52px; padding: 14px 22px; background: var(--blue); color: var(--paper); gap: 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 32px; }
+.hero-actions .cv-link { gap: 8px; color: var(--blue); }
+.cv-link:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.hero .primary-action { min-height: 52px; padding: 14px 22px; background: var(--blue); color: var(--paper); gap: 24px; }
 .primary-action:hover { background: var(--ink); }
 .primary-action:active { transform: scale(.98); }
-.work-section { padding-block: 140px; }
+.work-section { padding-block: 96px 120px; }
 .section-heading { margin-bottom: 40px; }
 .section-heading h2, .approach-section h2 { letter-spacing: -.05em; font-size: clamp(36px, 4.4vw, 64px); }
 .work-grid { gap: 64px 32px; }
@@ -1481,7 +1483,10 @@ p { text-wrap: pretty; }
 .section-meta > .label { font-size: 14px; }
 .childhood-photo { background: var(--surface); }
 .about-values h2 { font-size: clamp(32px, 3.4vw, 48px); }
-.values-grid { gap: 24px; }
+.values-grid { gap: 24px; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 900px) {
+  .values-grid { grid-template-columns: 1fr; }
+}
 .values-grid > div { background: var(--surface); padding: 28px; }
 .values-grid h3 { font-size: 24px; }
 .journey-place > .label { font-size: 14px; }
@@ -1512,10 +1517,11 @@ button:active, .nav-contact:active { transform: scale(.96); }
   .hero-copy { padding: 0; }
   .hero-role { margin-bottom: 24px; }
   .hero h1 { margin-bottom: 28px; font-size: clamp(44px, 12.5vw, 72px); }
-  .hero-disciplines { font-size: 13px; }
   .hero h2 { font-size: 29px; }
   .hero-description { font-size: 16px; line-height: 1.65; margin-top: 20px; }
-  .hero .primary-action { margin-top: 28px; }
+  .hero-actions { margin-top: 24px; column-gap: 18px; }
+  .hero-actions .text-link { font-size: 14px; }
+  .hero .primary-action { padding-inline: 14px; gap: 10px; min-height: 48px; }
   .hero-portrait { order: 0; min-height: 0; }
   .hero-portrait img { aspect-ratio: 4 / 3; max-height: none; }
   .work-section { padding-block: 88px; }
@@ -1596,4 +1602,44 @@ button:active, .nav-contact:active { transform: scale(.96); }
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Project previews use the same product screens on the grid and case study. */
+.plan-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6%;
+  width: 100%;
+}
+.plan-preview > img, .case-visual .plan-preview > img {
+  width: 29%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 10% / 5%;
+  box-shadow: 0 12px 30px #062d2533;
+}
+.plan-preview img:first-child { translate: 0 5%; }
+.plan-preview img:last-child { translate: 0 -5%; }
+[data-project="chattrolley"] .work-image img,
+[data-project="chattrolley"] .case-visual img {
+  aspect-ratio: auto;
+  border-radius: 2% / 4%;
+}
+[data-project="meridian"] .work-image img { transform-origin: 78% 50%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-project="meridian"] a:hover img { transform: scale(1.16); }
+  [data-project="showup"] a:hover .plan-preview img { transform: translateY(-3%); }
+}
+@media (max-width: 760px) {
+  .nav-inner { column-gap: 6px; }
+  .nav-pages { gap: 18px; }
+  .nav-end { gap: 4px; }
+}
+@media (max-width: 365px) {
+  .wordmark { font-size: 16px; }
+  .language button { min-width: 32px; }
+  .hero-actions { column-gap: 12px; }
+  .hero-actions .text-link { font-size: 13px; }
 }

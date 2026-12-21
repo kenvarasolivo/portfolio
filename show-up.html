@@ -8,6 +8,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/editorial.css" />
     <link rel="stylesheet" href="/src/case-study.css" />
+    <link rel="stylesheet" href="/src/study-details.css" />
     <title>Show Up case study | Kenvara Solivo</title>
     <meta
       name="description"
@@ -37,8 +38,8 @@
       <nav class="shell nav-inner" aria-label="Primary">
         <a class="wordmark" href="index.html">kenvarasolivo<span class="wordmark-dot" aria-hidden="true"></span></a>
         <div class="nav-pages">
-          <a href="index.html" data-i18n="edit.main">Main</a
-          ><a href="projects.html" data-i18n="edit.archive">Archive</a
+          <a href="index.html" data-i18n="edit.main">Home</a
+          ><a href="projects.html" data-i18n="edit.archive">Projects</a
           ><a href="about.html" data-i18n="nav.aboutMe">About me</a>
         </div>
         <div class="nav-end">
@@ -53,7 +54,7 @@
               DE
             </button>
           </div>
-          <a class="nav-contact" href="#contact" aria-label="Contact">↗</a>
+          <a class="nav-contact" href="#contact" data-i18n="case.contact">Contact</a>
         </div>
       </nav>
     </header>
@@ -96,14 +97,10 @@
               </div>
             </div>
             <div class="case-visual">
-              <img
-                src="images/project/showup.webp"
-                width="1600"
-                height="782"
-                alt="Show Up product interface"
-                fetchpriority="high"
-                decoding="async"
-              />
+              <div class="plan-preview">
+                  <img src="images/project/tour-discover.webp" alt="Show Up discovery map in Aachen" fetchpriority="high" />
+                  <img src="images/project/tour-activity.webp" alt="Show Up activity feed" fetchpriority="high" />
+                </div>
             </div>
           </div>
         </div>
@@ -134,49 +131,38 @@
         <div class="case-container case-story-grid">
           <div class="case-story-heading">
 
-            <h2 data-i18n="show.context.title">From plans to meeting up.</h2>
+            <h2 data-i18n="show.context.title">When should we ask people to sign in?</h2>
           </div>
           <div class="case-story-copy">
-            <p data-i18n="show.context.body">
-              Show Up is a social app built around a simple idea: help people
-              find plans worth joining and meet others offline. Working with a
-              small team, I helped shape the concept and experience, build the
-              product, and deploy it.
-            </p>
+            <p data-i18n="show.context.body">Someone looking for a plan needs to know what’s nearby before deciding whether to join. We let visitors explore the map and group pages freely. An account becomes necessary when someone wants to take part.</p>
           </div>
         </div>
       </section>
 
-      <section class="case-decisions">
+      <section class="study-workflow" aria-labelledby="workflow-heading">
         <div class="case-container">
-
-          <h2 data-i18n="show.decisions.title">An MVP for meeting offline.</h2>
-          <div class="case-decision-grid">
-            <article>
-
-              <h3 data-i18n="show.d1.title">Start with plans</h3>
-              <p data-i18n="show.d1.body">
-                Make discovering something to do the center of the experience,
-                so the product has a clear purpose from the first screen.
-              </p>
-            </article>
-            <article>
-
-              <h3 data-i18n="show.d2.title">Keep the experience approachable</h3>
-              <p data-i18n="show.d2.body">
-                Use clear language, considered visual design, and responsive
-                flows to reduce friction between interest and action.
-              </p>
-            </article>
-            <article>
-
-              <h3 data-i18n="show.d3.title">Own the whole journey</h3>
-              <p data-i18n="show.d3.body">
-                Connect product decisions to implementation, deployment, and
-                iteration instead of treating the interface as a standalone
-                mockup.
-              </p>
-            </article>
+          <h2 id="workflow-heading" data-i18n="show.decisions.title">One RSVP, even across sign-in.</h2>
+          <div class="workflow" data-workflow>
+            <div class="workflow-controls" role="group" aria-labelledby="workflow-heading">
+              <button type="button" data-workflow-step="0" aria-controls="step-0"><span class="workflow-indicator"></span><span data-i18n="show.d1.name">Discover</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="1" aria-controls="step-1"><span class="workflow-indicator"></span><span data-i18n="show.d2.name">Choose a plan</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="2" aria-controls="step-2"><span class="workflow-indicator"></span><span data-i18n="show.d3.name">Confirm RSVP</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="workflow-stage">
+              <ol class="workflow-map" aria-hidden="true"><li data-workflow-node="0"><span data-i18n="show.d1.name">Discover</span></li><li data-workflow-node="1"><span data-i18n="show.d2.name">Choose a plan</span></li><li data-workflow-node="2"><span data-i18n="show.d3.name">Confirm RSVP</span></li></ol>
+              <section class="workflow-panel" id="step-0" data-workflow-panel="0">
+                <h3 data-i18n="show.d1.title">Start with the map.</h3>
+                <p data-i18n="show.d1.body">Visitors can explore local plans on a MapLibre map and open a group page without creating an account.</p>
+              </section>
+              <section class="workflow-panel" id="step-1" data-workflow-panel="1">
+                <h3 data-i18n="show.d2.title">Remember the selected event.</h3>
+                <p data-i18n="show.d2.body">When a visitor taps Going, the sign-up flow carries the event ID and the intended action. A return link alone would bring them back to the page and leave the RSVP unfinished.</p>
+              </section>
+              <section class="workflow-panel" id="step-2" data-workflow-panel="2">
+                <h3 data-i18n="show.d3.title">Check the request on the server.</h3>
+                <p data-i18n="show.d3.body">After authentication, the server checks the action and event ID before calling the RSVP handler. The visitor can finish signing up without having to tap Going again.</p>
+              </section>
+            </div>
           </div>
         </div>
       </section>
@@ -185,12 +171,8 @@
         <div class="case-container case-close-grid">
           <div>
 
-            <h2 data-i18n="show.result.title">A live product, built end to end.</h2>
-            <p data-i18n="show.result.body">
-              Show Up reflects how I work within a small team: connect product
-              decisions, UX, frontend, backend, deployment, and ongoing
-              improvements.
-            </p>
+            <h2 data-i18n="show.result.title">A different rule for joining groups.</h2>
+            <p data-i18n="show.result.body">Joining a group creates a pending membership request. Replaying the same request after login must never cancel an earlier one, so the server inserts a request instead of toggling membership.</p>
           </div>
           <div class="case-next">
             <span data-i18n="case.next">Next case study</span

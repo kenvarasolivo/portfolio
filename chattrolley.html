@@ -8,6 +8,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/editorial.css" />
     <link rel="stylesheet" href="/src/case-study.css" />
+    <link rel="stylesheet" href="/src/study-details.css" />
     <title>Chattrolley case study | Kenvara Solivo</title>
     <meta
       name="description"
@@ -40,8 +41,8 @@
       <nav class="shell nav-inner" aria-label="Primary">
         <a class="wordmark" href="index.html">kenvarasolivo<span class="wordmark-dot" aria-hidden="true"></span></a>
         <div class="nav-pages">
-          <a href="index.html" data-i18n="edit.main">Main</a
-          ><a href="projects.html" data-i18n="edit.archive">Archive</a
+          <a href="index.html" data-i18n="edit.main">Home</a
+          ><a href="projects.html" data-i18n="edit.archive">Projects</a
           ><a href="about.html" data-i18n="nav.aboutMe">About me</a>
         </div>
         <div class="nav-end">
@@ -56,7 +57,7 @@
               DE
             </button>
           </div>
-          <a class="nav-contact" href="#contact" aria-label="Contact">↗</a>
+          <a class="nav-contact" href="#contact" data-i18n="case.contact">Contact</a>
         </div>
       </nav>
     </header>
@@ -101,9 +102,9 @@
             </div>
             <div class="case-visual">
               <img
-                src="images/project/chattrolley.webp"
+                src="images/project/chat-window.webp"
                 width="1600"
-                height="787"
+                height="800"
                 alt="Chattrolley conversational storefront preview"
                 fetchpriority="high"
                 decoding="async"
@@ -136,49 +137,38 @@
         <div class="case-container case-story-grid">
           <div class="case-story-heading">
 
-            <h2 data-i18n="chat.context.title">An assistant that knows the business.</h2>
+            <h2 data-i18n="chat.context.title">Which products can the assistant recommend?</h2>
           </div>
           <div class="case-story-copy">
-            <p data-i18n="chat.context.body">
-              Small and medium businesses need customer assistance that
-              reflects what they actually sell. Chattrolley focuses on
-              connecting AI conversations to each business's product catalog,
-              prices, variants, and availability.
-            </p>
+            <p data-i18n="chat.context.body">A plausible answer can still send a shopper to an item that’s sold out. I separated the model’s job of understanding the request from the server’s job of deciding which products can appear as cards.</p>
           </div>
         </div>
       </section>
 
-      <section class="case-decisions">
+      <section class="study-workflow" aria-labelledby="workflow-heading">
         <div class="case-container">
-
-          <h2 data-i18n="chat.decisions.title">Ground the assistant in business data.</h2>
-          <div class="case-decision-grid">
-            <article>
-
-              <h3 data-i18n="chat.d1.title">Validate recommendations</h3>
-              <p data-i18n="chat.d1.body">
-                The assistant selects products from the merchant's catalog.
-                The server validates recommended product IDs against in-stock
-                items before returning product cards.
-              </p>
-            </article>
-            <article>
-
-              <h3 data-i18n="chat.d2.title">Show the product</h3>
-              <p data-i18n="chat.d2.body">
-                Bring product details into the interface so shoppers can inspect
-                options as the assistant explains them.
-              </p>
-            </article>
-            <article>
-
-              <h3 data-i18n="chat.d3.title">Keep checkout connected</h3>
-              <p data-i18n="chat.d3.body">
-                The conversation is useful when it helps customers make a
-                decision and gives them a clear route to purchase.
-              </p>
-            </article>
+          <h2 id="workflow-heading" data-i18n="chat.decisions.title">From question to checkout.</h2>
+          <div class="workflow" data-workflow>
+            <div class="workflow-controls" role="group" aria-labelledby="workflow-heading">
+              <button type="button" data-workflow-step="0" aria-controls="step-0"><span class="workflow-indicator"></span><span data-i18n="chat.d1.name">Catalog context</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="1" aria-controls="step-1"><span class="workflow-indicator"></span><span data-i18n="chat.d2.name">Stock check</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="2" aria-controls="step-2"><span class="workflow-indicator"></span><span data-i18n="chat.d3.name">Checkout</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="workflow-stage">
+              <ol class="workflow-map" aria-hidden="true"><li data-workflow-node="0"><span data-i18n="chat.d1.name">Catalog context</span></li><li data-workflow-node="1"><span data-i18n="chat.d2.name">Stock check</span></li><li data-workflow-node="2"><span data-i18n="chat.d3.name">Checkout</span></li></ol>
+              <section class="workflow-panel" id="step-0" data-workflow-panel="0">
+                <h3 data-i18n="chat.d1.title">Start with the shop’s inventory.</h3>
+                <p data-i18n="chat.d1.body">The chat API sends the model the merchant’s catalog alongside recent messages. Each item includes an ID, price, sizes, colors and stock, so a follow-up question can refer to the same selection.</p>
+              </section>
+              <section class="workflow-panel" id="step-1" data-workflow-panel="1">
+                <h3 data-i18n="chat.d2.title">Check each suggested ID.</h3>
+                <p data-i18n="chat.d2.body">The model returns a reply and product IDs. The server checks those IDs against the merchant’s in-stock items. An unknown or sold-out item cannot become a product card.</p>
+              </section>
+              <section class="workflow-panel" id="step-2" data-workflow-panel="2">
+                <h3 data-i18n="chat.d3.title">Use the shop’s product details.</h3>
+                <p data-i18n="chat.d3.body">The interface renders cards from the matching catalog records. Shoppers can compare products in the conversation and follow a link to the merchant’s existing checkout.</p>
+              </section>
+            </div>
           </div>
         </div>
       </section>
@@ -187,13 +177,8 @@
         <div class="case-container case-close-grid">
           <div>
 
-            <h2 data-i18n="chat.result.title">Business-specific AI.</h2>
-            <p data-i18n="chat.result.body">
-              Chattrolley is an AI assistant project for small and medium
-              businesses. Its commerce implementation uses merchant catalog
-              data as AI context, validates recommended products on the
-              server, and connects product discovery to existing checkout.
-            </p>
+            <h2 data-i18n="chat.result.title">When the assistant is unavailable.</h2>
+            <p data-i18n="chat.result.body">If the AI request fails, the API returns a localized message with two options. Shoppers can retry or browse the store directly. Product discovery still works without a generated reply.</p>
           </div>
           <div class="case-next">
             <span data-i18n="case.next">Next case study</span
