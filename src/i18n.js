@@ -229,9 +229,21 @@ export const translations = {
     en: 'Tracks the stocks you follow and refreshes itself every trading day, on its own.',
     de: 'Verfolgt deine Aktien und aktualisiert sich an jedem Handelstag von selbst.',
   },
+  'work.chronos.body': {
+    en: 'A life OS for turning long-term goals into daily plans. Link tasks and habits to a goal, then schedule tasks on your calendar.',
+    de: 'Ein pers?nliches Life OS, das langfristige Ziele mit t?glichen Gewohnheiten und Aufgaben verbindet. Plane daf?r Zeit im Kalender ein.',
+  },
+  'work.jakarta.body': {
+    en: 'A third-person sandbox built with Three.js. Grapple between rooftops and dodge patrols across five districts of a futuristic Jakarta.',
+    de: 'Ein Sandbox-Spiel mit Three.js aus der Third-Person-Perspektive. Schwing dich per Greifhaken von Dach zu Dach und weiche in f?nf Bezirken eines futuristischen Jakarta Patrouillen aus.',
+  },
+  'work.solara.body': {
+    en: 'A 3D fantasy game in the browser. Glide between towers, run across water and fight giants beyond the city.',
+    de: 'Ein 3D-Fantasyspiel im Browser. Gleite zwischen T?rmen hindurch, laufe ?ber Wasser und k?mpfe vor den Toren der Stadt gegen Riesen.',
+  },
   'work.almanac.body': {
-    en: 'A notes app I built for myself - it works offline, links notes to each other, and shows how they connect in a graph.',
-    de: 'Eine Notiz-App, die ich für mich selbst gebaut habe - sie funktioniert offline, verknüpft Notizen miteinander und zeigt ihre Verbindungen als Graph.',
+    en: 'An Obsidian-inspired personal knowledge base with linked Markdown notes and a graph view. AI answers questions about the open note and suggests edits for review.',
+    de: 'Eine pers?nliche Wissensdatenbank nach dem Vorbild von Obsidian. Ein Graph zeigt, wie Markdown-Notizen zusammenh?ngen. Die KI beantwortet Fragen zur offenen Notiz und schl?gt ?nderungen vor.',
   },
   'work.dataco.body': {
     en: "180,000 supply-chain orders you can slice any way you like, to see what's actually driving profit.",

@@ -78,7 +78,7 @@
 <button type="button" data-filter="fun" aria-pressed="false" data-i18n="groups.fun">For fun</button>
 </div>
           <span class="label" data-project-count aria-live="polite"
-            >22 projects</span
+            >18 projects</span
           >
         </div>
 
@@ -359,6 +359,53 @@
               </div></a
             >
           </article>
+            <article data-context="solo" data-project="chronos" class="work-item" data-category="products">
+              <a href="https://chronos-eight-xi.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
+                <div class="work-image work-image--products">
+                  <img src="images/project/chronos.webp" alt="Chronos daily view with scheduled tasks and a habit tracker" loading="lazy" decoding="async" />
+                  <span class="image-arrow" aria-hidden="true">?</span>
+                </div>
+                <div class="work-caption">
+                  <h3>Chronos</h3>
+                  <span class="work-kind" data-i18n="edit.cat.products">Products</span>
+                </div>
+                <p class="work-date"><time datetime="2026" data-i18n="date.chronos">2026</time></p>
+                <div class="work-description">
+                  <p data-i18n="work.chronos.body">A life OS for turning long-term goals into daily plans. Link tasks and habits to a goal, then schedule tasks on your calendar.</p>
+                </div>
+              </a>
+            </article>
+<article data-context="solo"
+            data-project="almanac"
+            class="work-item"
+            data-category="products"
+          >
+            <a
+              href="https://almanac-blue-kappa.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              class="flex flex-1 flex-col"
+              ><div class="work-image work-image--products">
+                <img
+                  src="images/project/almanac.webp"
+                  alt="Almanac personal knowledge base"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="image-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="work-caption">
+                <h3>Almanac</h3>
+                <span class="work-kind" data-i18n="edit.cat.products"
+                  >Products</span
+                >
+              </div><p class="work-date"><time datetime="2026" data-i18n="date.almanac">2026</time></p>
+              <div class="work-description">
+                <p data-i18n="work.almanac.body">
+                  An Obsidian-inspired personal knowledge base with linked Markdown notes and a graph view. AI answers questions about the open note and suggests edits for review.
+                </p>
+              </div></a
+            >
+          </article>
 <article data-context="solo"
             data-project="chattrolley"
             class="work-item"
@@ -383,38 +430,6 @@
                   grounded in their own product data to answer customer
                   questions and recommend relevant products.
                 </p><span class="work-depth" data-i18n="study.case">Case study ↗</span>
-              </div></a
-            >
-          </article>
-<article data-context="solo"
-            data-project="almanac"
-            class="work-item"
-            data-category="products"
-          >
-            <a
-              href="https://almanac-blue-kappa.vercel.app/"
-              target="_blank"
-              rel="noopener"
-              class="flex flex-1 flex-col"
-              ><div class="work-image work-image--products">
-                <img
-                  src="images/project/almanac.webp"
-                  alt="Almanac - offline-first Markdown notes app preview"
-                  loading="lazy"
-                  decoding="async"
-                /><span class="image-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="work-caption">
-                <h3>Almanac</h3>
-                <span class="work-kind" data-i18n="edit.cat.products"
-                  >Products</span
-                >
-              </div><p class="work-date"><time datetime="2026" data-i18n="date.almanac">2026</time></p>
-              <div class="work-description">
-                <p data-i18n="work.almanac.body">
-                  A notes app I built for myself - it works offline, links notes
-                  to each other, and shows how they connect in a graph.
-                </p>
               </div></a
             >
           </article>
@@ -574,30 +589,9 @@
           </article></div>
         </section>
 
-        <section class="project-group project-group--fun" id="fun-projects" data-project-group data-group="fun" aria-labelledby="fun-heading">
+        <section class="project-group project-group--fun" id="fun-projects" hidden data-project-group data-group="fun" aria-labelledby="fun-heading">
           <div class="project-group-heading"><h2 id="fun-heading" data-i18n="groups.fun">For fun</h2><p data-i18n="groups.fun.body">Smaller experiments in interaction, visuals, and the browser.</p></div>
           <div class="work-grid archive-grid">
-            <article data-context="fun" data-project="swarm" class="work-item" data-category="play">
-              <a href="https://swarmio-weld.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
-                <div class="work-image work-image--play">
-                  <img
-                    src="images/project/swarm.io.webp"
-                    alt="SWARM.io start screen with a glowing school of fish spiralling into a hurricane underwater"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="image-arrow" aria-hidden="true">↗</span>
-                </div>
-                <div class="work-caption">
-                  <h3>SWARM.io</h3>
-                  <span class="work-kind" data-i18n="edit.cat.play">Play</span>
-                </div>
-                <p class="work-date"><time datetime="2026" data-i18n="date.swarm">2026</time></p>
-                <div class="work-description">
-                  <p data-i18n="work.swarm.body">A browser .io game where you steer a school of fish and grow it into a living hurricane.</p>
-                </div>
-              </a>
-            </article>
             <article data-context="fun" data-project="hand-vision" class="work-item" data-category="play">
               <a href="https://hand-vision-lovat.vercel.app/m" target="_blank" rel="noopener" class="flex flex-1 flex-col">
                 <div class="work-image work-image--play">
@@ -738,7 +732,61 @@
                 </p>
               </div></a
             >
-          </article></div>
+          </article>
+            <article data-context="fun" data-project="swarm" class="work-item" data-category="play">
+              <a href="https://swarmio-weld.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
+                <div class="work-image work-image--play">
+                  <img
+                    src="images/project/swarm.io.webp"
+                    alt="SWARM.io start screen with a glowing school of fish spiralling into a hurricane underwater"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="image-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div class="work-caption">
+                  <h3>SWARM.io</h3>
+                  <span class="work-kind" data-i18n="edit.cat.play">Play</span>
+                </div>
+                <p class="work-date"><time datetime="2026" data-i18n="date.swarm">2026</time></p>
+                <div class="work-description">
+                  <p data-i18n="work.swarm.body">A browser .io game where you steer a school of fish and grow it into a living hurricane.</p>
+                </div>
+              </a>
+            </article>
+            <article data-context="fun" data-project="jakarta" class="work-item" data-category="play">
+              <a href="https://jakarta-2099.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
+                <div class="work-image work-image--play">
+                  <img src="images/project/2099.webp" alt="Jakarta 2099 rooftop overlooking the city at night" loading="lazy" decoding="async" />
+                  <span class="image-arrow" aria-hidden="true">?</span>
+                </div>
+                <div class="work-caption">
+                  <h3>Jakarta 2099</h3>
+                  <span class="work-kind" data-i18n="edit.cat.play">Play</span>
+                </div>
+                <p class="work-date"><time datetime="2026" data-i18n="date.jakarta">2026</time></p>
+                <div class="work-description">
+                  <p data-i18n="work.jakarta.body">A third-person sandbox built with Three.js. Grapple between rooftops and dodge patrols across five districts of a futuristic Jakarta.</p>
+                </div>
+              </a>
+            </article>
+            <article data-context="fun" data-project="solara" class="work-item" data-category="play">
+              <a href="https://solara-sun-city.vercel.app/" target="_blank" rel="noopener" class="flex flex-1 flex-col">
+                <div class="work-image work-image--play">
+                  <img src="images/project/solara.webp" alt="Solara overlooking a sunlit city built among giant trees" loading="lazy" decoding="async" />
+                  <span class="image-arrow" aria-hidden="true">?</span>
+                </div>
+                <div class="work-caption">
+                  <h3>Solara</h3>
+                  <span class="work-kind" data-i18n="edit.cat.play">Play</span>
+                </div>
+                <p class="work-date"><time datetime="2026" data-i18n="date.solara">2026</time></p>
+                <div class="work-description">
+                  <p data-i18n="work.solara.body">A 3D fantasy game in the browser. Glide between towers, run across water and fight giants beyond the city.</p>
+                </div>
+              </a>
+            </article>
+          </div>
         </section>
         </div>
         <div class="work-grid archive-grid" data-date-grid hidden></div>

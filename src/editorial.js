@@ -49,28 +49,32 @@ document
   .forEach((button) =>
     button.addEventListener("click", () => applyLanguage(button.dataset.lang)),
   );
-document.querySelectorAll("[data-filter]").forEach((button) =>
-  button.addEventListener("click", () => {
-    document
-      .querySelectorAll("[data-filter]")
-      .forEach((filter) =>
-        filter.setAttribute("aria-pressed", String(filter === button)),
-      );
-    document.querySelectorAll("[data-category]").forEach((card) => {
-      card.hidden =
-        button.dataset.filter !== "all" &&
-        card.dataset.context !== button.dataset.filter;
-    });
-    document.querySelectorAll('[data-project-group]').forEach((group) => {
-      group.hidden = ![...group.querySelectorAll('[data-category]')].some((card) => !card.hidden);
-    });
-    updateCount();
-  }),
+function updateGroups() {
+  document.querySelectorAll('[data-project-group]').forEach(group => {
+    group.hidden = !group.querySelector('[data-category]:not([hidden])');
+  });
+}
+
+function filterProjects(filter) {
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  });
+  document.querySelectorAll("[data-category]").forEach(card => {
+    const { context } = card.dataset;
+    card.hidden = filter === "all" ? context === "fun" : context !== filter;
+  });
+  updateGroups();
+  updateCount();
+}
+
+document.querySelectorAll("[data-filter]").forEach(button =>
+  button.addEventListener("click", () => filterProjects(button.dataset.filter)),
 );
 
 const categoryGroups = document.querySelector('[data-category-groups]');
 const dateGrid = document.querySelector('[data-date-grid]');
 if (categoryGroups && dateGrid) {
+  filterProjects("all");
   // Move the same cards so reading order, keyboard order and visual order agree.
   const cards = [...categoryGroups.querySelectorAll('article[data-project]')];
   const homeGrid = new Map(cards.map(card => [card, card.parentElement]));
@@ -88,9 +92,7 @@ if (categoryGroups && dateGrid) {
       dateGrid.hidden = !isDate;
       document.querySelectorAll('[data-sort]').forEach(control =>
         control.setAttribute('aria-pressed', String(control === button)));
-      document.querySelectorAll('[data-project-group]').forEach(group => {
-        group.hidden = ![...group.querySelectorAll('[data-category]')].some(card => !card.hidden);
-      });
+      updateGroups();
       updateCount();
     });
   });

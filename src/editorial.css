@@ -413,6 +413,13 @@ a {
 [data-project="liftide"] {
   --project-bg: #080705;
 }
+[data-project="jakarta"] {
+  --project-bg: #151d39;
+}
+[data-project="solara"] {
+  --project-bg: #344639;
+}
+[data-project="chronos"],
 [data-project="almanac"] {
   --project-bg: #dfe6ec;
 }
