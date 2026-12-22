@@ -6,6 +6,8 @@ export const projectDates = {
   alur: { datetime: '2026', en: '2026', de: '2026' },
   meridian: { datetime: '2026', en: '2026', de: '2026' },
   showup: { datetime: '2026-07', en: 'Jul 2026 – Present', de: 'Juli 2026 – heute' },
+  tuned: { datetime: '2026', en: '2026', de: '2026' },
+  holo: { datetime: '2026', en: '2026', de: '2026' },
   questime: { datetime: '2026', en: '2026', de: '2026' },
   chattrolley: { datetime: '2026', en: '2026', de: '2026' },
   chatbot: { datetime: '2025-10', en: 'Oct 2025 – Feb 2026', de: 'Okt. 2025 – Feb. 2026' },
@@ -36,7 +38,7 @@ export const projectDateTranslations = Object.fromEntries(
 
 // First four explicitly ordered by Ken; the remainder by latest repository work.
 export const projectLatestOrder = [
-  'robustabgabe', 'alur', 'meridian', 'showup', 'almanac', 'chronos', 'jakarta', 'solara',
+  'robustabgabe', 'alur', 'meridian', 'showup', 'tuned', 'holo', 'almanac', 'chronos', 'jakarta', 'solara',
   'swarm', 'hand-vision', 'align', 'fluen', 'liftide',
   'stackpilot', 'vocmel', 'questime', 'chattrolley', 'elsewhere', 'watchflow',
   'cinescope', 'laferrari', 'fujinohana', 'igta', 'dataco', 'kanagawa', 'chatbot',

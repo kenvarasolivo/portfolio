@@ -378,6 +378,12 @@ a {
 [data-project="chattrolley"] {
   --project-bg: #8bcbe8;
 }
+[data-project="tuned"] {
+  --project-bg: #d7d4ce;
+}
+[data-project="holo"] {
+  --project-bg: #303959;
+}
 [data-project="meridian"] {
   --project-bg: #d3c7ff;
 }
