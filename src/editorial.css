@@ -1,3 +1,4 @@
+@import "./interactions.css";
 :root {
   --surface: #f0f4f9;
   --dark: #121820;
@@ -19,7 +20,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: var(--header-height, 88px);
 }
 body {
   margin: 0;
@@ -136,10 +137,7 @@ a {
   z-index: 50;
   background: var(--paper);
 
-  transition: border-color 220ms ease;
-}
-.editorial-nav.is-scrolled {
-  border-color: var(--line);
+  transition: background-color 200ms ease, color 180ms ease;
 }
 .nav-inner {
   height: 88px;
@@ -793,9 +791,36 @@ a {
 [data-date-grid] .project-partner { font-size: 14px; color: var(--muted); }
 .project-group { margin-top: 80px; }
 .project-group[hidden] { display: none; }
-.project-group-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 36px; align-items: start; }
-.project-group-heading h2 { font-size: clamp(30px, 3.5vw, 48px); font-weight: 400; line-height: 1.1; letter-spacing: -.055em; }
-.project-group-heading p { max-width: 480px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.project-group-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+.project-group-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--blue);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.project-group-heading h2::before {
+  content: "";
+  flex: none;
+  width: 0.52em;
+  height: 0.52em;
+  background: currentColor;
+}
+.project-group-heading p {
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .project-group .project-partner { display: block; font-size: 14px; color: var(--muted); }
 .work-depth { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--blue); font-size: 15px; }
 .work-date { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -804,7 +829,7 @@ a {
 .archive-grid .work-caption { flex-wrap: wrap; }
 @media (max-width: 650px) {
   .project-group { margin-top: 56px; }
-  .project-group-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+  .project-group-heading { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
 }
 .archive-grid .work-image {
   aspect-ratio: 1.6;
@@ -1095,7 +1120,7 @@ a {
 }
 @media (max-width: 650px) {
   html {
-    scroll-padding-top: 120px;
+    scroll-padding-top: var(--header-height, 104px);
   }
   .shell {
     width: calc(100% - 36px);
@@ -1411,7 +1436,6 @@ p { text-wrap: pretty; }
 .label, .hero-name-note, .work-kind, .image-note,
 .footer-line, .journey-place figcaption, .childhood-photo figcaption { font-size: 14px; letter-spacing: 0; }
 .nav-inner { height: 88px; }
-.editorial-nav.is-scrolled { background: var(--paper); }
 .nav-pages a { min-height: 44px; display: inline-flex; align-items: center; }
 .nav-pages a::after { display: none; }
 .nav-pages a[aria-current="page"] { color: var(--blue); }
@@ -1574,12 +1598,12 @@ button:active, .nav-contact:active { transform: scale(.96); }
   .enters-view {
     animation: editorial-entrance 650ms var(--ease-out) var(--entrance-delay, 0ms) backwards;
   }
-  .hero-portrait img { animation: portrait-arrival 1600ms var(--ease-out) both; }
+  html:not(.is-loading) .hero-portrait img { animation: portrait-arrival 1150ms var(--ease-out) both; }
   .is-page-leaving main {
-    animation: page-out 420ms var(--ease-out) both;
+    animation: page-out 270ms var(--ease-out) both;
   }
-  .is-page-entering main {
-    animation: page-in 720ms var(--ease-out) both;
+  .is-page-entering:not(:has(:target)) main {
+    animation: page-in 460ms var(--ease-out) both;
   }
 }
 @keyframes editorial-entrance {

@@ -26,7 +26,7 @@
     />
     <script src="/page-ready.js"></script>
   </head>
-  <body class="editorial-page">
+  <body class="editorial-page home-page">
     <div class="page-loader" role="status" aria-label="Loading page">
       <span aria-hidden="true">kenvarasolivo<span class="wordmark-dot"></span></span>
       <span class="page-loader-line" aria-hidden="true"></span>
@@ -61,8 +61,8 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="hero-role" data-i18n="hero.eyebrow">Software Engineer · Aachen, Germany</p>
-            <h1>
-              Kenvara <span class="hero-surname">Solivo Lwie</span>
+            <h1 aria-label="Kenvara Solivo Lwie">
+              Kenvar<span class="letter-roll">a</span> <span class="hero-surname">Soliv<span class="letter-roll">o</span> Lwie</span>
             </h1>
             <h2 data-i18n="edit.position">Building full-stack products<br>with Applied AI.</h2>
             <p class="hero-description" data-i18n="hero.tagline">I'm a final-year Computer Science student at FH Aachen. I design user flows, build interfaces and APIs, and deploy the software behind them.</p>
@@ -84,9 +84,9 @@
             />
           </figure>
         </div>
-
       </section>
-      <section id="work" class="shell work-section">
+      <section id="work" class="work-section is-list">
+        <div class="shell">
         <div class="section-heading">
           <div>
 
@@ -193,6 +193,7 @@
               </div></a
             >
           </article></div>
+        </div>
       </section>
       <section id="about-me" class="shell personal-preview">
 
@@ -221,13 +222,20 @@
       </section>
     </main>
     <footer id="contact" class="contact-section">
+      <div class="signature" hidden>
+        <div class="signature-track" aria-hidden="true"><span>Kenvara Solivo Lwie</span></div>
+        <button type="button" class="signature-toggle">
+          <span data-i18n="signature.pause">Pause scrolling name</span>
+          <span data-i18n="signature.play">Resume scrolling name</span>
+        </button>
+      </div>
       <div class="shell">
         <div class="contact-top">
           <p class="label" data-i18n="edit.next">Have something in mind?</p>
           <p class="label">Aachen, Germany</p>
         </div>
         <a class="contact-title" href="mailto:kenvara.solivo@gmail.com"
-          ><span data-i18n="edit.build">Kenvara.</span
+          ><span data-i18n="edit.build">Let’s build something great!</span
           ><span aria-hidden="true">↗</span></a
         >
         <div class="contact-bottom">

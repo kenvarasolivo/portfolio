@@ -1,6 +1,7 @@
 (() => {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
   root.classList.add('is-loading');
   root.setAttribute('aria-busy', 'true');
 
@@ -15,18 +16,51 @@
     if (immediate || reducedMotion.matches || !curtain?.animate) return;
 
     root.classList.add('is-page-entering');
+    document.dispatchEvent(new Event('portfolio:reveal'));
     const animation = curtain.animate(
       [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
-      { duration: 720, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' },
+      { duration: 460, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' },
     );
     const finish = () => {
+      curtain.querySelector('.greeting')?.remove();
       root.classList.remove('is-page-entering');
       animation.cancel();
     };
     animation.finished.then(finish, finish);
   };
   // A stalled request must never leave the site inaccessible indefinitely.
-  const fallback = setTimeout(() => reveal(), 12000);
+  const fallback = setTimeout(() => reveal(), 3500);
+
+  function welcome() {
+    if (released || !document.body.classList.contains('home-page') || location.hash ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+    try {
+      if (sessionStorage.getItem('greeted')) return;
+      sessionStorage.setItem('greeted', '1');
+    } catch { return; }
+    const greeting = document.createElement('span');
+    greeting.className = 'greeting';
+    greeting.setAttribute('aria-hidden', 'true');
+    const words = [['en', 'Hello'], ['de', 'Hallo'], ['id', 'Halo'], ['zh', '你好']];
+    for (const [i, [lang, word]] of words.entries()) {
+      const line = document.createElement('span');
+      line.lang = lang;
+      line.textContent = word;
+      line.style.animationDelay = i * 340 + 'ms';
+      greeting.append(line);
+    }
+    document.querySelector('.page-loader').append(greeting);
+    return new Promise(resolve => {
+      const events = ['keydown', 'pointerdown', 'wheel'];
+      const done = () => {
+        events.forEach(name => window.removeEventListener(name, done));
+        clearTimeout(timeout);
+        resolve();
+      };
+      const timeout = setTimeout(done, 1420);
+      events.forEach(name => window.addEventListener(name, done, { passive: true }));
+    });
+  }
 
   async function imageReady(image) {
     // Visible archive thumbnails can otherwise remain lazy behind the cover.
@@ -44,6 +78,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     try {
+      const intro = welcome();
       const images = [...document.querySelectorAll('main img')].filter(image => {
         if (image.fetchPriority === 'high') return true;
         const imageRect = image.getBoundingClientRect();
@@ -54,11 +89,11 @@
         return rect.width > 0 && rect.height > 0 &&
           rect.top < innerHeight && rect.bottom > 0;
       });
-      // Font readiness is bounded; images still finish loading and decoding.
-      const fonts = document.fonts
-        ? Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1200))])
-        : Promise.resolve();
-      await Promise.all([...images.map(imageReady), fonts]);
+      // The first greeting runs alongside asset loading. Never hold the
+      // transition on later pages just for fonts or slow thumbnails.
+      const assets = Promise.all([...images.map(imageReady), document.fonts?.ready]);
+      const limit = new Promise(resolve => setTimeout(resolve, 750));
+      await Promise.all([intro, Promise.race([assets, limit])]);
     } finally {
       requestAnimationFrame(() => reveal());
     }
@@ -86,7 +121,7 @@
     root.setAttribute('aria-busy', 'true');
     const animation = curtain.animate(
       [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }],
-      { duration: 420, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' },
+      { duration: 270, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' },
     );
     try { await animation.finished; } catch { /* Navigation still proceeds. */ }
     location.assign(destination.href);

@@ -1,0 +1,545 @@
+/* Keep the greeting and subsequent wipes on the same plane. */
+.page-loader:has(.greeting) > :not(.greeting) {
+  display: none;
+}
+.greeting {
+  display: grid;
+  font-size: clamp(64px, 9vw, 148px);
+  letter-spacing: -0.065em;
+  font-weight: 500;
+  line-height: 1.28;
+  padding-inline: 0.15em;
+  overflow: hidden;
+}
+.greeting > span {
+  grid-area: 1/1;
+  text-align: center;
+  animation: greet 340ms both;
+}
+.greeting > span::after {
+  content: '';
+  display: inline-block;
+  margin-left: 0.08em;
+  width: 0.11em;
+  height: 0.11em;
+  background: var(--blue);
+}
+.greeting > span:last-child {
+  animation-name: greet-end;
+}
+@keyframes greet {
+  0% {
+    transform: translateY(100%);
+  }
+  32%,
+  78% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-105%);
+  }
+}
+@keyframes greet-end {
+  0% {
+    transform: translateY(100%);
+  }
+  32%,
+  100% {
+    transform: none;
+  }
+}
+
+/* The header uses the same palette as the band at its lower edge. */
+.work-section,
+.approach-section,
+.study-contributions,
+.case-decisions {
+  --nav-surface: charcoal;
+}
+.contact-section,
+.case-footer {
+  --nav-surface: navy;
+}
+.case-facts,
+.study-workflow {
+  --nav-surface: mist;
+}
+.editorial-nav[data-surface='mist'] {
+  background: #f0f4f9;
+  --surface: white;
+}
+.editorial-nav:is([data-surface='charcoal'], [data-surface='navy']) {
+  --ink: var(--on-dark);
+  --muted: var(--on-dark-secondary);
+  --blue: var(--on-dark);
+  --paper: var(--dark);
+  --surface: #ffffff20;
+  background: var(--paper);
+  color: var(--ink);
+}
+.editorial-nav[data-surface='navy'] {
+  --paper: #122e58;
+}
+.editorial-nav:is([data-surface='charcoal'], [data-surface='navy']) .nav-contact:hover {
+  background: #c6e1ff;
+}
+.editorial-nav:is([data-surface='charcoal'], [data-surface='navy']) :focus-visible,
+.work-section.is-list :focus-visible,
+.contact-section :focus-visible {
+  outline-color: #9dcaff;
+}
+.editorial-nav .wordmark {
+  transition: none;
+}
+.editorial-nav .wordmark-dot {
+  transition: background-color 0.18s;
+}
+
+/* Preserve the width and baseline of the original glyph throughout the roll. */
+.home-page .hero {
+  margin-bottom: clamp(44px, 5vw, 80px);
+}
+.home-page .hero .text-link {
+  margin-top: 0;
+}
+.letter-roll {
+  display: inline-block;
+  position: relative;
+  vertical-align: bottom;
+}
+.letter-roll > span {
+  display: inline-block;
+  vertical-align: bottom;
+}
+.letter-roll > [data-letter] {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% -10% 0);
+}
+.letter-roll > [data-letter]::before {
+  content: attr(data-letter);
+  color: #225b9f;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.work-section.is-list {
+  background: var(--dark);
+  color: var(--on-dark);
+  --ink: var(--on-dark);
+  --muted: var(--on-dark-secondary);
+  --blue: #91c5ff;
+  --row-line: #34404f;
+}
+.work-section.is-list .section-heading a {
+  color: var(--on-dark-secondary);
+}
+.work-section.is-list .section-heading a:hover {
+  color: var(--blue);
+}
+.home-page .personal-preview {
+  padding-top: clamp(72px, 9vw, 140px);
+}
+
+.contact-section:has(.signature) {
+  padding-top: 0;
+  min-height: calc(100svh - var(--header-height, 88px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.contact-section > .shell {
+  padding-block: clamp(36px, 5svh, 64px) clamp(12px, 2svh, 28px);
+}
+.contact-section .contact-bottom {
+  padding-bottom: clamp(24px, 4svh, 42px);
+}
+.contact-section .footer-line {
+  padding-block: 16px;
+}
+.contact-section .contact-title {
+  font-size: clamp(44px, 7vw, 100px);
+  gap: 0.35em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.contact-section .contact-title > span:last-child {
+  flex: none;
+}
+:lang(de) .contact-section .contact-title {
+  font-size: clamp(37px, 5.9vw, 84px);
+}
+.contact-section .signature {
+  position: relative;
+  overflow: clip;
+  color: #87b6ed;
+  padding: clamp(20px, 3.8svh, 48px) 0 max(54px, 5svh);
+  border-bottom: 1px solid #ffffff30;
+}
+.signature-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: clamp(72px, min(11.5vw, 19svh), 220px);
+  line-height: 1.1;
+  letter-spacing: -0.07em;
+}
+.signature-track > span {
+  display: flex;
+  align-items: center;
+}
+.signature-track > span::after {
+  content: '';
+  width: 0.12em;
+  height: 0.12em;
+  margin: 0 0.36em;
+  background: currentColor;
+}
+.signature .signature-toggle {
+  position: absolute;
+  bottom: 12px;
+  right: clamp(18px, 3vw, 48px);
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  background: var(--blue);
+  border: 1px solid #ffffff55;
+  color: white;
+}
+.signature-toggle::before {
+  content: '';
+  width: 6px;
+  height: 14px;
+  border-inline: 3px solid;
+}
+.is-paused .signature-toggle::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  margin-left: 8px;
+}
+.signature-toggle span {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.signature.is-paused .signature-toggle span:first-child,
+.signature:not(.is-paused) .signature-toggle span:last-child {
+  display: none;
+}
+@media (max-width: 650px) {
+  .contact-section .contact-title {
+    font-size: clamp(35px, 10.5vw, 62px);
+  }
+  :lang(de) .contact-section .contact-title {
+    font-size: clamp(30px, 8.5vw, 50px);
+  }
+  .contact-section .signature {
+    padding-bottom: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature-track {
+    font-size: 9vw;
+    margin: auto;
+    transform: none !important;
+  }
+  .signature-track span:not(:first-child),
+  .signature-track span::after {
+    display: none;
+  }
+  .contact-section .signature {
+    padding-block: 32px;
+  }
+}
+
+.archive-view {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.archive-sort .archive-view button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.is-list .work-grid:not([hidden]) {
+  display: block;
+  border-bottom: 1px solid var(--row-line, #cbd4df);
+}
+.is-list .work-item > a {
+  display: grid;
+  border-top: 1px solid var(--row-line, #cbd4df);
+  grid-template-columns: 40% 1fr 18% 44px;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding-block: clamp(34px, 3.8vw, 72px);
+}
+.is-list .work-item > a::after {
+  grid-area: 1/4/3;
+  content: '↗';
+  color: var(--blue);
+  font-size: 30px;
+  justify-self: end;
+  transition: transform 0.32s var(--ease-out);
+}
+.is-list .work-item .work-caption {
+  display: contents;
+}
+.is-list .work-item .work-caption h3 {
+  grid-area: 1/1/3;
+  font-size: min(4.05vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.058em;
+  line-height: 1.09;
+  transition:
+    transform 0.4s var(--ease-out),
+    color 0.24s;
+}
+.archive-section.is-list .work-item .work-caption h3 {
+  font-size: clamp(30px, 3vw, 54px);
+}
+.archive-section.is-list .work-item > a {
+  padding-block: 30px;
+}
+.is-list .work-item .work-date {
+  grid-area: 2/3;
+  align-self: start;
+  margin: 0;
+  text-align: right;
+}
+.is-list .work-item .work-kind {
+  max-width: none;
+  grid-area: 1/3;
+  align-self: end;
+  text-align: right;
+  font-size: 16px;
+  color: var(--ink);
+}
+.is-list .work-item .work-description,
+.is-list .work-item .project-partner {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: 0;
+}
+.is-list .work-item .work-image {
+  display: none;
+}
+.is-list .work-item .enters-view {
+  animation: none;
+}
+.is-list .is-previewed .work-caption h3 {
+  transform: translateX(12px);
+  color: var(--blue);
+}
+.is-list .is-previewed > a::after {
+  transform: translate(3px, -3px);
+}
+.project-preview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: min(27vw, 380px, 65vh);
+  aspect-ratio: 1.26;
+  opacity: 0;
+  scale: 0.86;
+  transition:
+    scale 0.28s var(--ease-out),
+    opacity 0.16s ease;
+  transform-origin: center;
+}
+.project-preview.is-visible {
+  opacity: 1;
+  scale: 1;
+  transition-duration: 0.42s, 0.16s;
+}
+.project-preview .work-image {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  padding: 7%;
+}
+.project-view {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 41;
+  pointer-events: none;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-content: center;
+  background: #2558d9;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  opacity: 0;
+  scale: 0.65;
+  transition: scale 200ms var(--ease-out), opacity 120ms ease;
+}
+.project-view.is-visible {
+  opacity: 1;
+  scale: 1;
+  transition: scale 260ms cubic-bezier(.2, 1.4, .45, 1), opacity 90ms ease;
+}
+.work-item > a {
+  cursor: pointer;
+}
+.work-item.has-view-cursor .image-arrow {
+  visibility: hidden;
+}
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .is-list .work-item > a,
+  .archive-section.is-list .work-item > a {
+    grid-template-columns: clamp(80px, 23vw, 180px) minmax(0, 1fr) 24px;
+    grid-template-rows: auto auto auto;
+    gap: 6px clamp(14px, 3vw, 28px);
+    padding-block: 20px;
+  }
+  .is-list .work-grid .work-item .work-image {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1/4;
+    width: 100%;
+    aspect-ratio: 1.15;
+  }
+  .is-list .work-image .image-arrow,
+  .is-list .work-image .image-note {
+    display: none;
+  }
+  .is-list .work-item .work-caption h3,
+  .archive-section.is-list .work-item .work-caption h3 {
+    grid-area: 1/2;
+    font-size: clamp(20px, 4.3vw, 38px);
+    overflow-wrap: anywhere;
+    align-self: end;
+  }
+  .is-list .work-item .work-kind,
+  .is-list .work-item .work-date {
+    grid-area: 2/2;
+    font-size: 13px;
+    text-align: left;
+  }
+  .is-list .work-item .work-date {
+    grid-area: 3/2;
+  }
+  .is-list .work-item > a::after {
+    grid-area: 1/3/4;
+    font-size: 22px;
+  }
+  .project-preview {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .work-section.is-list .work-item .work-description {
+    display: contents;
+  }
+  .work-section.is-list .work-description p {
+    display: none;
+  }
+  .work-section.is-list .work-item .work-depth {
+    grid-area: 2/3;
+    justify-self: end;
+    align-self: start;
+    min-height: 0;
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .work-section.is-list .work-item .work-date,
+  .work-section.is-list .work-item > a::after {
+    display: none;
+  }
+  .work-section.is-list .work-item > a {
+    grid-template-columns: 40% 1fr 18%;
+  }
+  .work-section.is-list .is-previewed .work-depth {
+    color: var(--blue);
+  }
+}
+@media (max-width: 650px) {
+  .archive-view {
+    margin-left: 0;
+    width: 100%;
+  }
+  .archive-section .archive-sort button {
+    padding-inline: 10px;
+  }
+  .archive-section .archive-sort {
+    gap: 6px;
+  }
+  .archive-section .archive-sort > span {
+    margin-right: 0;
+  }
+  .work-section.is-list {
+    padding-top: 56px;
+  }
+  .work-section.is-list .section-heading {
+    align-items: center;
+    gap: 10px;
+  }
+  .work-section.is-list .section-heading h2 {
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .work-section.is-list .section-heading a {
+    flex: none;
+    gap: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .home-page .hero-actions {
+    column-gap: 10px;
+  }
+  .home-page .hero .primary-action {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.editorial-nav, .hero, .archive-section, .signature, .case-page)
+    :is(button, .nav-contact, .primary-action) {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.34s cubic-bezier(0.2, 1.65, 0.4, 1);
+  }
+  :is(.editorial-nav, .hero, .archive-section, .signature, .case-page)
+    :is(button, .nav-contact, .primary-action):active {
+    transform: translateY(1px) scale(0.958);
+    transition-duration: 80ms;
+  }
+  .primary-action span:last-child {
+    transition: transform 0.35s var(--ease-out);
+  }
+  .primary-action:hover span:last-child {
+    transform: translateY(3px);
+  }
+  .hero .primary-action:hover {
+    background: #204e90;
+  }
+  .work-item > a:active {
+    transform: scale(0.99);
+    transition-duration: 80ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature .signature-toggle {
+    display: none;
+  }
+  .is-list .is-previewed .work-caption h3,
+  .is-list .is-previewed > a::after {
+    transform: none;
+  }
+}

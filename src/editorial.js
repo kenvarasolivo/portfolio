@@ -1,5 +1,6 @@
 import { translations } from "./i18n.js";
 import "./motion.js";
+import "./projects.js";
 import { projectLatestOrder } from './project-dates.js';
 
 let saved;
@@ -24,6 +25,7 @@ function applyLanguage(lang) {
   if (!["en", "de"].includes(lang)) return;
   language = lang;
   document.documentElement.lang = lang;
+  document.querySelector('.archive-view')?.setAttribute('aria-label', lang === 'de' ? 'Ansicht' : 'View');
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const value = translations[element.dataset.i18n]?.[lang];
     if (value != null) element.innerHTML = value;
@@ -97,9 +99,4 @@ if (categoryGroups && dateGrid) {
     });
   });
 }
-const nav = document.querySelector(".editorial-nav");
-const updateNav = () =>
-  nav?.classList.toggle("is-scrolled", window.scrollY > 10);
-window.addEventListener("scroll", updateNav, { passive: true });
-updateNav();
 applyLanguage(language);

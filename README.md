@@ -2,7 +2,7 @@
 
 ![Portfolio screenshot](docs/screenshot.png)
 
-The personal portfolio of Kenvara Solivo Lwie, a Computer Science student and software engineer building full-stack products with Applied AI. Main, Archive, and About me share a white, black, and dark-blue editorial design. The homepage features Automated Grading, Alur Sekolah, Meridian, and Show Up. The archive defaults to category sections, with an optional latest-first view and context filters in both views.
+The personal portfolio of Kenvara Solivo Lwie, a Computer Science student and software engineer building full-stack products with Applied AI. Home features Automated Grading, Show Up, Chattrolley, and Meridian in a list. The archive opens in a grid. Switching to the list preserves the selected category and sort order.
 
 ---
 
@@ -15,6 +15,12 @@ The personal portfolio of Kenvara Solivo Lwie, a Computer Science student and so
 *   **Fast & SEO-friendly:** Vite-built static output, optimized images (`sharp`), lazy-loaded assets, and Open Graph + meta tags for rich link previews.
 
 ---
+
+## Motion and project browsing
+
+The hero name animates on arrival and hover. The footer signature follows scroll speed and includes a pause control. List previews follow the pointer on desktop. Touch layouts show inline thumbnails.
+
+`public/page-ready.js` handles white page transitions and the four greetings on the first Home visit per tab. Reduced motion skips the intro, page transitions, automatic movement, and preview tilt. The language switch stays English and German.
 
 ## Editing the new case studies
 
@@ -82,10 +88,12 @@ npm -v
 ├── questime.html           # Questime case study
 ├── chattrolley.html        # Chattrolley case study
 ├── src/
-│   ├── main.js             # Homepage/archive interactions and language switch
+│   ├── editorial.js        # Active navigation, language, filters and sorting
+│   ├── projects.js         # Archive views and project previews
+│   ├── interactions.css    # Welcome, motion and list styles
 │   ├── case-study.js       # Case-study language switch
 │   ├── i18n.js             # EN / DE translation strings
-│   └── style.css           # Tailwind layers + custom styles
+│   └── editorial.css       # Shared layout and typography
 ├── scripts/
 │   └── optimize-images.mjs # Image optimization script
 ├── public/                 # Static assets copied verbatim (images, favicon)

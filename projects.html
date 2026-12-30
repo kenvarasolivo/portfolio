@@ -68,6 +68,16 @@
           <span data-i18n="sort.label">Sort by</span>
           <button type="button" data-sort="category" aria-pressed="true" data-i18n="sort.category">Category</button>
           <button type="button" data-sort="date" aria-pressed="false" data-i18n="sort.date">Latest first</button>
+          <div class="archive-view" role="group" aria-label="View">
+            <button type="button" data-view="grid" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>
+              <span data-i18n="view.grid">Grid</span>
+            </button>
+            <button type="button" data-view="list" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M0 1h16v2H0zM0 7h16v2H0zM0 13h16v2H0z"/></svg>
+              <span data-i18n="view.list">List</span>
+            </button>
+          </div>
         </div>
         <div class="archive-toolbar">
           <div class="archive-filters" role="group" aria-label="Filter projects by context">
@@ -812,13 +822,20 @@
       </section>
     </main>
     <footer id="contact" class="contact-section">
+      <div class="signature" hidden>
+        <div class="signature-track" aria-hidden="true"><span>Kenvara Solivo Lwie</span></div>
+        <button type="button" class="signature-toggle">
+          <span data-i18n="signature.pause">Pause scrolling name</span>
+          <span data-i18n="signature.play">Resume scrolling name</span>
+        </button>
+      </div>
       <div class="shell">
         <div class="contact-top">
           <p class="label" data-i18n="edit.next">Have something in mind?</p>
           <p class="label">Aachen, Germany</p>
         </div>
         <a class="contact-title" href="mailto:kenvara.solivo@gmail.com"
-          ><span data-i18n="edit.build">Kenvara.</span
+          ><span data-i18n="edit.build">Let’s build something great!</span
           ><span aria-hidden="true">↗</span></a
         >
         <div class="contact-bottom">
