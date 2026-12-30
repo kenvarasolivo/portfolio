@@ -1,6 +1,5 @@
 // Display periods are supported by Ken's CV (Show Up, FH Chatbot, StackPilot)
 // or dated repository history (year-only labels for the other projects).
-// Latest-first ordering for the first four projects is explicitly supplied by Ken.
 export const projectDates = {
   robustabgabe: { datetime: '2026', en: '2026', de: '2026' },
   alur: { datetime: '2026', en: '2026', de: '2026' },
@@ -36,10 +35,10 @@ export const projectDateTranslations = Object.fromEntries(
   Object.entries(projectDates).map(([id, { en, de }]) => [`date.${id}`, { en, de }]),
 );
 
-// First four explicitly ordered by Ken; the remainder by latest repository work.
+// Ken's archive order is independent of the displayed project periods.
 export const projectLatestOrder = [
-  'robustabgabe', 'alur', 'meridian', 'showup', 'tuned', 'holo', 'almanac', 'chronos', 'jakarta', 'solara',
-  'swarm', 'hand-vision', 'align', 'fluen', 'liftide',
-  'stackpilot', 'vocmel', 'questime', 'chattrolley', 'elsewhere', 'watchflow',
+  'tuned', 'holo', 'chronos', 'almanac', 'robustabgabe', 'alur', 'meridian',
+  'liftide', 'questime', 'chattrolley', 'showup', 'fluen', 'stackpilot', 'align',
+  'jakarta', 'solara', 'swarm', 'hand-vision', 'vocmel', 'elsewhere', 'watchflow',
   'cinescope', 'laferrari', 'fujinohana', 'igta', 'dataco', 'kanagawa', 'chatbot',
 ];

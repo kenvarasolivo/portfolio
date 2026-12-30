@@ -85,18 +85,21 @@ if (categoryGroups && dateGrid) {
     (ranks.get(a.dataset.project) ?? Infinity) - (ranks.get(b.dataset.project) ?? Infinity));
 
   document.querySelector('[data-project-sort]').hidden = false;
-  document.querySelectorAll('[data-sort]').forEach(button => {
-    button.addEventListener('click', () => {
-      const isDate = button.dataset.sort === 'date';
-      const ordered = isDate ? byLatest : cards;
-      ordered.forEach(card => (isDate ? dateGrid : homeGrid.get(card)).append(card));
-      categoryGroups.hidden = isDate;
-      dateGrid.hidden = !isDate;
-      document.querySelectorAll('[data-sort]').forEach(control =>
-        control.setAttribute('aria-pressed', String(control === button)));
-      updateGroups();
-      updateCount();
-    });
+  const sortButtons = document.querySelectorAll('[data-sort]');
+  function sortProjects(button) {
+    const isDate = button.dataset.sort === 'date';
+    const ordered = isDate ? byLatest : cards;
+    ordered.forEach(card => (isDate ? dateGrid : homeGrid.get(card)).append(card));
+    categoryGroups.hidden = isDate;
+    dateGrid.hidden = !isDate;
+    sortButtons.forEach(control =>
+      control.setAttribute('aria-pressed', String(control === button)));
+    updateGroups();
+    updateCount();
+  }
+  sortProjects(document.querySelector('[data-sort][aria-pressed="true"]'));
+  sortButtons.forEach(button => {
+    button.addEventListener('click', () => sortProjects(button));
   });
 }
 applyLanguage(language);

@@ -263,10 +263,6 @@ a {
   margin: 16px 0 36px;
   color: var(--muted);
 }
-.hero-surname {
-  display: block;
-  white-space: nowrap;
-}
 .hero h2 {
   font-size: clamp(28px, 2.5vw, 36px);
   font-weight: 400;

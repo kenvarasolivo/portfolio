@@ -28,28 +28,30 @@ if (nav && 'ResizeObserver' in window) {
 
 const heroName = document.querySelector('.hero h1');
 if (heroName?.animate) {
-  const letters = heroName.querySelectorAll('.letter-roll');
+  const lines = heroName.querySelectorAll('.name-line');
+  for (const line of lines) {
+    const original = document.createElement('span');
+    const alternate = document.createElement('span');
+    original.textContent = line.textContent;
+    alternate.dataset.name = line.textContent;
+    alternate.setAttribute('aria-hidden', 'true');
+    line.replaceChildren(original, alternate);
+  }
   const shuffle = () => {
     if (reducedMotion.matches || heroName.getAnimations({ subtree: true }).length) return;
-    letters.forEach((letter, index) => {
-      // Wipe between the two shapes in place so the name never loses a letter.
-      const timing = { duration: 650, delay: index * 530, easing: 'ease-in-out' };
-      const full = 'inset(0 -10%)';
-      const above = 'inset(0 -10% 100%)';
-      const below = 'inset(100% -10% 0)';
-      letter.firstElementChild.animate({ clipPath: [full, above, above, full] }, timing);
-      letter.lastElementChild.animate({ clipPath: [below, full, full, below] }, timing);
-      letter.animate({ transform: ['translateY(0)', 'translateY(-.04em)', 'translateY(0)'] }, timing);
+    lines.forEach((line, index) => {
+      // Roll for 400ms each way and hold the italic line for 1.6s.
+      const timing = { duration: 2400, delay: index * 2400 };
+      const roll = (from, to) => [
+        { transform: from, easing: 'ease-in-out' },
+        { transform: to, offset: 1 / 6 },
+        { transform: to, offset: 5 / 6, easing: 'ease-in-out' },
+        { transform: from },
+      ];
+      line.firstElementChild.animate(roll('translateY(0)', 'translateY(-100%)'), timing);
+      line.lastElementChild.animate(roll('translateY(100%)', 'translateY(0)'), timing);
     });
   };
-  for (const letter of letters) {
-    const glyph = document.createElement('span');
-    const alternate = document.createElement('span');
-    glyph.textContent = letter.textContent;
-    alternate.dataset.letter = letter.textContent;
-    alternate.setAttribute('aria-hidden', 'true');
-    letter.replaceChildren(glyph, alternate);
-  }
   heroName.addEventListener('pointerenter', shuffle);
   heroName.addEventListener('pointerdown', shuffle);
   // The hero becomes visible partway through the white wipe.

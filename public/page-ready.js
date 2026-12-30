@@ -41,12 +41,22 @@
     const greeting = document.createElement('span');
     greeting.className = 'greeting';
     greeting.setAttribute('aria-hidden', 'true');
-    const words = [['en', 'Hello'], ['de', 'Hallo'], ['id', 'Halo'], ['zh', '你好']];
+    const words = [
+      ['id', 'Halo'],
+      ['ja', 'こんにちは'],
+      ['de', 'Hallo'],
+      ['ko', '안녕하세요'],
+      ['zh', '你好'],
+      ['en', 'Hello'],
+    ];
+    const step = 340;
+    const finalDuration = 600;
+    greeting.style.setProperty('--greeting-step', step + 'ms');
     for (const [i, [lang, word]] of words.entries()) {
       const line = document.createElement('span');
       line.lang = lang;
       line.textContent = word;
-      line.style.animationDelay = i * 340 + 'ms';
+      line.style.animationDelay = i * step + 'ms';
       greeting.append(line);
     }
     document.querySelector('.page-loader').append(greeting);
@@ -57,7 +67,7 @@
         clearTimeout(timeout);
         resolve();
       };
-      const timeout = setTimeout(done, 1420);
+      const timeout = setTimeout(done, (words.length - 1) * step + finalDuration);
       events.forEach(name => window.addEventListener(name, done, { passive: true }));
     });
   }
