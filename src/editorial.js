@@ -21,6 +21,21 @@ function updateCount() {
   }
 }
 
+function prepareIntroduction() {
+  const intro = document.querySelector(".intro-statement");
+  if (!intro || !CSS.supports("animation-timeline: view()")) return;
+
+  const words = intro.textContent.trim().split(/\s+/);
+  const fragment = document.createDocumentFragment();
+  words.forEach((word, index) => {
+    const span = document.createElement("span");
+    span.textContent = index ? " " + word : word;
+    span.style.setProperty("--start", (14 + 35 * index / words.length) + "%");
+    fragment.append(span);
+  });
+  intro.replaceChildren(fragment);
+}
+
 function applyLanguage(lang) {
   if (!["en", "de"].includes(lang)) return;
   language = lang;
@@ -30,6 +45,7 @@ function applyLanguage(lang) {
     const value = translations[element.dataset.i18n]?.[lang];
     if (value != null) element.innerHTML = value;
   });
+  prepareIntroduction();
   document.querySelectorAll("[data-lang]").forEach((button) => {
     const active = button.dataset.lang === lang;
     button.classList.toggle("is-active", active);

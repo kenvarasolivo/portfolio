@@ -42,20 +42,12 @@ export const translations = {
   'edit.story.title': { en: 'Always making<br>something.', de: 'Schon immer<br>am Bauen.' },
   'edit.story.body': { en: 'LEGO builds. Minecraft worlds. Things made from cardboard and paper. As a kid, I was always creating something, finding out what I could make from what was in front of me.', de: 'LEGO-Bauten. Minecraft-Welten. Dinge aus Pappe und Papier. Als Kind habe ich ständig etwas erschaffen und ausprobiert, was sich aus dem machen lässt, was vor mir lag.' },
   'edit.story.now': { en: "What I build has changed. The curiosity hasn't. Today, that same instinct takes me from an idea to the experience, the code, and a product people can actually use.", de: 'Was ich baue, hat sich verändert. Die Neugier ist geblieben. Heute führt mich derselbe Antrieb von einer Idee über die Nutzererfahrung und den Code bis zu einem Produkt, das Menschen wirklich nutzen können.' },
-  'edit.journey.label': { en: 'The places that shape me', de: 'Die Orte, die mich prägen' },
-  'edit.journey.title': { en: 'Jakarta to Aachen.', de: 'Jakarta bis Aachen.' },
-  'edit.journey.intro': { en: 'I’m from Jakarta, Indonesia. Today, I’m in Aachen, Germany, finishing my Computer Science degree at FH Aachen. Different places, the same drive to make things.', de: 'Ich komme aus Jakarta, Indonesien. Heute lebe ich in Aachen und schließe mein Informatikstudium an der FH Aachen ab. Andere Orte, derselbe Antrieb, Dinge zu erschaffen.' },
-  'edit.journey.home': { en: '01 / Where I’m from', de: 'Woher ich komme' },
+  'edit.journey.home': { en: 'Where I’m from', de: 'Woher ich komme' },
   'edit.journey.jakarta': { en: 'Jakarta, Indonesia', de: 'Jakarta, Indonesien' },
-  'edit.journey.home.body': { en: 'Jakarta is home. I carry that part of my story with me, even as I study and build in Germany.', de: 'Jakarta ist meine Heimat. Diesen Teil meiner Geschichte nehme ich mit, auch während ich in Deutschland studiere und Produkte entwickle.' },
-  'edit.journey.skyline': { en: 'Pictured: Jakarta skyline', de: 'Im Bild: die Skyline von Jakarta' },
-  'edit.journey.now': { en: 'Where I am now', de: 'Wo ich heute bin' },
+  'edit.journey.now': { en: 'Where I live now', de: 'Wo ich heute lebe' },
   'edit.journey.aachen': { en: 'Aachen, Germany', de: 'Aachen, Deutschland' },
-  'edit.journey.aachen.body': { en: 'Studying Computer Science at FH Aachen and turning ideas into full-stack products, with Applied AI where it makes the experience better.', de: 'Ich studiere Informatik an der FH Aachen und setze Ideen als Full-Stack-Produkte um, mit angewandter KI dort, wo sie die Nutzererfahrung verbessert.' },
-  'edit.journey.dom': { en: 'Pictured: Aachen Cathedral', de: 'Im Bild: der Aachener Dom' },
   'edit.more': { en: 'A little more about me', de: 'Mehr über mich' },
   'edit.young': { en: 'Ken, the early years.', de: 'Ken, die frühen Jahre.' },
-  'edit.approach': { en: 'From idea to iteration', de: 'Von der Idee zur Weiterentwicklung' },
   'edit.position': { en: "Building full-stack products<br>with Applied AI.", de: "Full-Stack-Entwicklung<br>mit angewandter KI." },
   'edit.disciplines': { en: 'Full-stack development · UI/UX · Applied AI', de: 'Full-Stack-Entwicklung · UI/UX · Angewandte KI' },
   'edit.scroll': { en: 'Scroll to explore ↓', de: 'Weiter entdecken ↓' },
@@ -65,9 +57,7 @@ export const translations = {
   'edit.about.label': { en: 'A little more personal', de: 'Etwas persönlicher' },
   'edit.about.title': { en: 'A builder at heart.', de: 'Im Herzen ein Macher.' },
   'edit.personal.title': { en: 'A little beyond<br>the keyboard.', de: 'Abseits<br>der Tastatur.' },
-  'edit.personal.body': { en: 'From Jakarta to Aachen, with a few places in between. Get to know the person behind the products.', de: 'Von Jakarta nach Aachen, mit ein paar Orten dazwischen. Lerne den Menschen hinter den Produkten kennen.' },
-  'edit.matters': { en: 'What matters to me', de: 'Was mir wichtig ist' },
-  'edit.values.title': { en: 'Thoughtful products.', de: 'Durchdachte Produkte.' },
+  'edit.personal.body': { en: 'I’m from Jakarta and now live in Aachen, where I’m finishing my Computer Science degree.', de: 'Ich komme aus Jakarta und lebe jetzt in Aachen, wo ich gerade mein Informatikstudium abschließe.' },
   'experience.link': { en: 'View experience and education', de: 'Erfahrung und Bildung ansehen' },
   'experience.title': { en: 'Experience &amp; education', de: 'Erfahrung und Bildung' },
   'experience.present': { en: 'to present', de: 'bis heute' },
@@ -132,7 +122,9 @@ export const translations = {
   'mindset.k8': { en: 'Built around users',  de: 'Nutzerorientiert gebaut' },
 
   // ── Approach ──
-  'spec.eyebrow': { en: '02. Approach',         de: '02. Arbeitsweise' },
+  'intro.statement': { en: 'I like seeing an idea through, from the first sketch to the changes we make after people start using it.', de: 'Ich begleite eine Idee gern von der ersten Skizze bis zu den Änderungen, die wir nach den ersten Rückmeldungen vornehmen.' },
+  'intro.team': { en: 'I work with my team to decide what belongs in the first release. After launch, I look at where people get stuck. Understanding how the interface, APIs and data fit together helps me figure out what to change.', de: 'Mit meinem Team entscheide ich, was in die erste Version gehört. Nach dem Start schaue ich, wo die Leute hängen bleiben. Mein Verständnis dafür, wie Oberfläche, APIs und Daten zusammenspielen, hilft mir dabei, die Ursache zu finden.' },
+  'edit.approach': { en: 'From idea to iteration', de: 'Von der Idee zur Weiterentwicklung' },
   'spec.title':   { en: 'How I build products',  de: 'Wie ich Produkte entwickle' },
 
   'spec.1.title': {
@@ -308,21 +300,6 @@ export const translations = {
   'aboutMe.lead': {
     en: 'I study Computer Science at FH Aachen and build products across frontend, backend, and applied AI. I care about clear interfaces and the decisions that make software useful.',
     de: 'Ich studiere Informatik an der FH Aachen und entwickle Produkte über Frontend, Backend und angewandte KI hinweg. Mir sind klare Interfaces und durchdachte Produktentscheidungen wichtig.',
-  },
-  'aboutMe.p1.title': { en: 'Product thinking', de: 'Produktdenken' },
-  'aboutMe.p1.body': {
-    en: 'I start by deciding what problem to solve, what belongs in the MVP, and how the experience should work.',
-    de: 'Ich beginne mit der Frage, welches Problem wir lösen, was ins MVP gehört und wie die Nutzererfahrung funktionieren soll.',
-  },
-  'aboutMe.p2.title': { en: 'Engineering breadth', de: 'Breite in der Entwicklung' },
-  'aboutMe.p2.body': {
-    en: 'I connect responsive interfaces to APIs, data, authentication, deployment, and practical AI features.',
-    de: 'Ich verbinde responsive Interfaces mit APIs, Daten, Authentifizierung, Deployment und praxisnahen KI-Funktionen.',
-  },
-  'aboutMe.p3.title': { en: 'From idea to iteration', de: 'Von der Idee zur Weiterentwicklung' },
-  'aboutMe.p3.body': {
-    en: 'Chattrolley and Show Up showcase my work in AI commerce and full-stack product development.',
-    de: 'Chattrolley und Show Up zeigen meine Arbeit mit KI im E-Commerce und in der Full-Stack-Produktentwicklung.',
   },
 
   // ── Contact ──
