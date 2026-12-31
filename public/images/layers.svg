@@ -15,15 +15,15 @@
       <path d="M32 15h46m18 0h24m12 0h22" stroke="#a5adb9" stroke-width="4" stroke-linecap="round"/>
     </g>
   </defs>
-  <path d="M69 161v238m382-238v238M260 62v442" stroke="#9eacbf" stroke-dasharray="3 6" opacity=".6"/>
-  <g transform="matrix(.875 .46 -.875 .46 260 400)">
+  <path id="guides" d="M69 161v238m382-238v238M260 62v442" stroke="#9eacbf" stroke-dasharray="3 6" opacity=".6"/>
+  <g id="data" transform="matrix(.875 .46 -.875 .46 260 400)">
     <use href="#plate" fill="url(#glass)" stroke="#b5bfcc" stroke-width="1.5"/>
     <use href="#record" x="-85" y="-62"/>
     <use href="#record" x="-85" y="-15"/>
     <use href="#record" x="-85" y="32"/>
   </g>
-  <path d="M160 328v74m200-74v74" stroke="#75adff" stroke-width="2"/>
-  <g transform="matrix(.875 .46 -.875 .46 260 280)">
+  <path id="lower" d="M160 328v74m200-74v74" stroke="#75adff" stroke-width="2"/>
+  <g id="api" transform="matrix(.875 .46 -.875 .46 260 280)">
     <use href="#plate" fill="#143a80" fill-opacity=".92" stroke="#83b9ff" stroke-width="2"/>
     <path d="M-112 0H112M0-112V112M-112 60h52v-120h120V60h52" stroke="#89c0ff" stroke-width="2"/>
     <g fill="#e1efff">
@@ -32,8 +32,8 @@
     <rect x="-32" y="-32" width="64" height="64" rx="10" fill="url(#blue)" stroke="white" stroke-width="2"/>
     <path d="m-11-8-8 8 8 8m22-16 8 8-8 8M4-13-4 13" stroke="white" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <path d="M160 208v74m200-74v74" stroke="#75adff" stroke-width="2"/>
-  <g transform="matrix(.875 .46 -.875 .46 260 160)">
+  <path id="upper" d="M160 208v74m200-74v74" stroke="#75adff" stroke-width="2"/>
+  <g id="interface" transform="matrix(.875 .46 -.875 .46 260 160)">
     <use href="#plate" y="4" x="4" fill="#98a5b6"/>
     <use href="#plate" fill="#f3f6fb" stroke="white" stroke-width="2"/>
     <path d="M-112-78h224" stroke="#bec9da" stroke-width="2"/>

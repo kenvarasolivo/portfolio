@@ -2,6 +2,29 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const animations = new Set();
 
+const graphic = document.querySelector('.intro-graphic');
+if (graphic) {
+  const reset = () => {
+    graphic.classList.remove('is-active');
+    graphic.style.removeProperty('--tilt-x');
+    graphic.style.removeProperty('--tilt-y');
+  };
+  const tilt = (event) => {
+    if (reducedMotion.matches) return;
+    const { left, top, width, height } = graphic.getBoundingClientRect();
+    const x = (event.clientX - left) / width - 0.5;
+    const y = (event.clientY - top) / height - 0.5;
+    graphic.classList.add('is-active');
+    graphic.style.setProperty('--tilt-x', `${-y * 12}deg`);
+    graphic.style.setProperty('--tilt-y', `${x * 16}deg`);
+  };
+  graphic.addEventListener('pointerenter', tilt);
+  graphic.addEventListener('pointermove', tilt);
+  graphic.addEventListener('pointerleave', reset);
+  graphic.addEventListener('pointercancel', reset);
+  reducedMotion.addEventListener('change', reset);
+}
+
 // Match the band directly beneath the sticky header, including after anchor
 // navigation, language changes, and back/forward scroll restoration.
 const nav = document.querySelector('.editorial-nav');
