@@ -8,17 +8,28 @@
 // They'd normally ship too - Vite copies public/ verbatim - so the Vite config
 // strips *.png out of dist/images at the end of the build. Only WebP is served.
 //
-// Every image is re-encoded on every run, deliberately. This used to skip any
-// image whose .webp was newer than its .png, which broke on CI: actions/checkout
-// stamps every file with the checkout time, so a freshly swapped screenshot
-// looked no newer than the stale .webp committed beside it and the old image
-// shipped. Re-encoding takes a few seconds - far cheaper than shipping the wrong
-// picture. Don't reintroduce an mtime check.
+// Compare contents, since checkout timestamps can make stale WebPs look fresh.
+// A clean checkout without a local cache always regenerates all images.
 import sharp from 'sharp';
-import { readdir, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const IMAGES_DIR = path.resolve('public/images');
+const CACHE_FILE = path.resolve('node_modules/.cache/portfolio-images.json');
+const hash = (data) => createHash('sha256').update(data).digest('hex');
+// Include encoder versions and this script so changes to resize rules invalidate the cache.
+const version = hash(await readFile(new URL(import.meta.url))) + JSON.stringify(sharp.versions);
+
+async function loadCache() {
+  try {
+    const cache = JSON.parse(await readFile(CACHE_FILE, 'utf8'));
+    if (cache?.version === version) return cache.images ?? {};
+  } catch (error) {
+    if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+  }
+  return {};
+}
 
 // Max width per image, at ~2x its largest rendered size for retina.
 // The two-up project grid renders cards up to ~800px wide; the exploration
@@ -54,6 +65,8 @@ async function findSources(dir, prefix = '') {
 }
 
 const sources = (await findSources(IMAGES_DIR)).sort();
+const previous = await loadCache();
+const images = {};
 
 let converted = 0;
 let totalBefore = 0;
@@ -64,31 +77,46 @@ for (const file of sources) {
   const outName = file.replace(/\.(png|jpe?g)$/i, '.webp');
   const out = path.join(IMAGES_DIR, outName);
 
-  const srcStat = await stat(src);
+  const input = await readFile(src);
+  const source = hash(input);
+  if (previous[file]?.source === source) {
+    try {
+      if (hash(await readFile(out)) === previous[file].output) {
+        images[file] = previous[file];
+        continue;
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
 
   // Honor camera/phone EXIF orientation before removing image metadata.
-  const img = sharp(src).rotate();
+  const img = sharp(input).rotate();
   const meta = await img.metadata();
   const sourceWidth = meta.autoOrient?.width ?? meta.width;
   const maxW = MAX_WIDTH[file] ?? MAX_WIDTH._default;
 
-  await img
+  const output = await img
     .resize({ width: Math.min(sourceWidth, maxW), withoutEnlargement: true })
     .webp({ quality: 78, effort: 6 })
-    .toFile(out);
+    .toBuffer();
+  await writeFile(out, output);
+  images[file] = { source, output: hash(output) };
 
-  const after = (await stat(out)).size;
+  const after = output.length;
   converted += 1;
-  totalBefore += srcStat.size;
+  totalBefore += input.length;
   totalAfter += after;
   console.log(
-    `  ${file} (${sourceWidth}px, ${kb(srcStat.size)}) -> ${outName} ` +
+    `  ${file} (${sourceWidth}px, ${kb(input.length)}) -> ${outName} ` +
       `(${Math.min(sourceWidth, maxW)}px, ${kb(after)})  ` +
-      `${(100 - (after / srcStat.size) * 100).toFixed(0)}% smaller`,
+      `${(100 - (after / input.length) * 100).toFixed(0)}% smaller`,
   );
 }
 
-console.log(
-  `images: ${converted} converted - ` +
-    `${kb(totalBefore)} of source serves as ${kb(totalAfter)}`,
-);
+if (converted || Object.keys(previous).length !== sources.length) {
+  await mkdir(path.dirname(CACHE_FILE), { recursive: true });
+  await writeFile(CACHE_FILE, JSON.stringify({ version, images }));
+}
+const summary = `images: ${converted} converted, ${sources.length - converted} cached`;
+console.log(converted ? `${summary} - ${kb(totalBefore)} of source serves as ${kb(totalAfter)}` : summary);

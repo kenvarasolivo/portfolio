@@ -145,8 +145,9 @@ export const translations = {
   'mindset.k8': { en: 'Built around users',  de: 'Nutzerorientiert gebaut' },
 
   // ── Approach ──
-  'intro.statement': { en: 'I like seeing an idea through, from the first sketch to the changes we make after people start using it.', de: 'Ich begleite eine Idee gern von der ersten Skizze bis zu den Änderungen, die wir nach den ersten Rückmeldungen vornehmen.' },
-  'intro.team': { en: 'I work with my team to decide what belongs in the first release. After launch, I look at where people get stuck. Understanding how the interface, APIs and data fit together helps me figure out what to change.', de: 'Mit meinem Team entscheide ich, was in die erste Version gehört. Nach dem Start schaue ich, wo die Leute hängen bleiben. Mein Verständnis dafür, wie Oberfläche, APIs und Daten zusammenspielen, hilft mir dabei, die Ursache zu finden.' },
+  'intro.statement': { en: 'I love bringing ideas to life.', de: 'Ich liebe es, Ideen zum Leben zu erwecken.' },
+  'intro.quality': { en: 'I build web apps from the interface down to the database and integrate AI workflows and features where they make a task easier. I care about the details that shape how a product feels, from how quickly it responds to how easy it is to undo a mistake.', de: 'Ich entwickle Webanwendungen von der Oberfläche bis zur Datenbank und integriere KI-Workflows und KI-Funktionen dort, wo sie eine Aufgabe erleichtern. Mir sind die Details wichtig, die bestimmen, wie sich ein Produkt anfühlt. Wie schnell reagiert es? Wie einfach lässt sich ein Fehler rückgängig machen?' },
+  'intro.team': { en: 'I find that a good question early on can save hours of work. When I work with others, I like to challenge assumptions, weigh the trade-offs and figure out the simplest way to solve the problem well.', de: 'Eine gute Frage zum richtigen Zeitpunkt kann aus meiner Sicht Stunden an Arbeit sparen. Im Team hinterfrage ich gern Annahmen, wäge mit anderen die Vor- und Nachteile ab und suche nach einer möglichst einfachen Lösung, die das Problem gut löst.' },
   'edit.approach': { en: 'From idea to iteration', de: 'Von der Idee zur Weiterentwicklung' },
   'spec.title':   { en: 'How I build products',  de: 'Wie ich Produkte entwickle' },
 

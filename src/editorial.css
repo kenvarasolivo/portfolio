@@ -666,6 +666,7 @@ a {
   letter-spacing: -0.018em;
   color: #39414c;
 }
+.intro-team p + p { margin-top: 1em; }
 .intro-link {
   display: inline-flex;
   align-items: center;
