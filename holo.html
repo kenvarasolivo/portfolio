@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holo case study | Kenvara Solivo</title>
+    <meta name="description" content="I built a browser experiment that turns a webcam into a controller. You can take a motor apart on screen, rotate a component with a pinch and draw over a snapshot to explain how it works." />
+    <meta property="og:title" content="Holo case study | Kenvara Solivo" />
+    <meta property="og:description" content="I built a browser experiment that turns a webcam into a controller. You can take a motor apart on screen, rotate a component with a pinch and draw over a snapshot to explain how it works." />
+    <meta property="og:type" content="article" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/editorial.css" />
+    <link rel="stylesheet" href="/src/case-study.css" />
+    <link rel="stylesheet" href="/src/study-details.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="/page-ready.js"></script>
+  </head>
+  <body data-project="holo" class="case-page study-page">
+    <div class="page-loader" role="status" aria-label="Loading page">
+      <span aria-hidden="true">kenvarasolivo<span class="wordmark-dot"></span></span>
+      <span class="page-loader-line" aria-hidden="true"></span>
+    </div>
+    <a href="#main" class="case-skip" data-i18n="skip">Skip to content</a>
+    <header class="editorial-nav">
+      <nav class="shell nav-inner" aria-label="Primary">
+        <a class="wordmark" href="index.html">kenvarasolivo<span class="wordmark-dot" aria-hidden="true"></span></a>
+        <div class="nav-pages">
+          <a href="index.html" data-i18n="edit.main">Home</a
+          ><a href="projects.html" data-i18n="edit.archive">Projects</a
+          ><a href="about.html" data-i18n="nav.aboutMe">About me</a>
+        </div>
+        <div class="nav-end">
+          <div
+            class="language"
+            data-lang-switch
+            role="group"
+            aria-label="Language"
+          >
+            <button type="button" data-lang="en" aria-label="English">EN</button
+            ><button type="button" data-lang="de" aria-label="Deutsch">
+              DE
+            </button>
+          </div>
+          <a class="nav-contact" href="#contact" data-i18n="case.contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="study-hero case-container">
+        <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
+        <div class="study-intro">
+          <div><h1>Holo</h1><p data-i18n="study.holo.role" class="case-role">Interaction design and computer vision</p><p class="case-date"><time datetime="2026" data-i18n="date.holo">2026</time></p></div>
+          <div><p data-i18n="study.holo.lede" class="case-lede">How do you grab a 3D object in midair?</p><p data-i18n="study.holo.summary" class="case-summary">I built a browser experiment that turns a webcam into a controller. You can take a motor apart on screen, rotate a component with a pinch and draw over a snapshot to explain how it works.</p><div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>
+            <a class="case-button case-button-outline" href="https://holo-liart-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="study.live">Open project ↗</a>
+          </div></div>
+        </div>
+        <figure class="study-cover">
+          <img src="images/project/holo.webp" width="1600" height="786" alt="Holo project overview" fetchpriority="high" decoding="async" />
+          <figcaption data-i18n="study.holo.caption">The exploded motor separates the parts for inspection. The hand preview shows what the tracker sees while you move.</figcaption>
+        </figure>
+      </section>
+      <section class="case-facts" aria-label="Project facts">
+        <div class="case-container case-facts-grid">
+          <div><span data-i18n="study.team">Context</span><strong data-i18n="study.holo.team">Independent prototype</strong></div>
+          <div><span data-i18n="case.scope">Scope</span><strong data-i18n="study.holo.scope">Gesture recognition and 3D interaction</strong></div>
+          <div><span data-i18n="case.stack">Built with</span><strong>TypeScript · MediaPipe · Three.js</strong></div>
+        </div>
+      </section>
+      <section class="case-story" id="story">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="study.holo.problemTitle">Your finger moves when you grab.</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.holo.problem">Try pointing at a small part, then bring your index finger to your thumb. Your fingertip leaves the target just as you mean to select it. Mapping every frame directly to a cursor makes that natural movement look like a drag.</p></div>
+        </div>
+      </section>
+      <section class="study-workflow" aria-labelledby="workflow-heading">
+        <div class="case-container">
+          <h2 data-i18n="study.holo.workflowTitle" id="workflow-heading">Anatomy of a pinch</h2>
+          <p data-i18n="study.holo.workflowIntro" class="study-section-intro">I separated aiming, grabbing and moving so each phase could handle a different source of error.</p>
+          <div class="workflow" data-workflow>
+            <div class="workflow-controls" role="group" aria-label="Explore workflow">
+              <button type="button" data-workflow-step="0" aria-controls="workflow-panel-0" aria-pressed="true"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.holo.step0.name">Aim</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="1" aria-controls="workflow-panel-1" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.holo.step1.name">Grab</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="2" aria-controls="workflow-panel-2" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.holo.step2.name">Move</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="workflow-stage">
+              <ol class="workflow-map" aria-label="Workflow illustration"><li data-workflow-node="0" class="is-current"><span data-i18n="study.holo.step0.name">Aim</span></li><li data-workflow-node="1"><span data-i18n="study.holo.step1.name">Grab</span></li><li data-workflow-node="2"><span data-i18n="study.holo.step2.name">Move</span></li></ol>
+              <section id="workflow-panel-0" class="workflow-panel" data-workflow-panel="0" aria-labelledby="workflow-title-0">
+                <p class="workflow-artifact" data-i18n="study.holo.step0.artifact">Local tracking</p>
+                <h3 id="workflow-title-0" data-i18n="study.holo.step0.title">Make the tracking visible.</h3>
+                <p data-i18n="study.holo.step0.body">MediaPipe estimates hand landmarks in the browser. I show the tracked hand beside the model so someone can check whether their fingers are in view without looking away from the workspace.</p>
+              </section>
+              <section id="workflow-panel-1" class="workflow-panel" data-workflow-panel="1" aria-labelledby="workflow-title-1">
+                <p class="workflow-artifact" data-i18n="study.holo.step1.artifact">Cursor offset</p>
+                <h3 id="workflow-title-1" data-i18n="study.holo.step1.title">Hold the last aim point.</h3>
+                <p data-i18n="study.holo.step1.body">At the start of a pinch I measure the distance from the last cursor position to the bent fingertip. I apply that offset throughout the drag so the model stays put as the fingers close.</p>
+              </section>
+              <section id="workflow-panel-2" class="workflow-panel" data-workflow-panel="2" aria-labelledby="workflow-title-2">
+                <p class="workflow-artifact" data-i18n="study.holo.step2.artifact">Drag and release</p>
+                <h3 id="workflow-title-2" data-i18n="study.holo.step2.title">Give the grip some slack.</h3>
+                <p data-i18n="study.holo.step2.body">I measure the gap between fingertips relative to hand size. A pinch starts below 0.36 and releases at 0.55. That margin keeps small tracking fluctuations from dropping the part. If the hand disappears, Holo clears the gesture.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="case-story study-engineering">
+        <div class="case-container">
+          <div class="case-story-grid"><div><h2 data-i18n="study.holo.engineeringTitle">A camera request can wait.</h2></div><div class="case-story-copy"><p data-i18n="study.holo.engineering">I built a demo that feeds simulated hand positions into the gesture controls. Visitors can see how a movement affects the model before granting camera access. The same separation lets me replay a gesture while tuning the controls.</p></div></div>
+        </div>
+      </section>
+      <section class="case-close">
+        <div class="case-container case-close-grid">
+          <div><h2 data-i18n="study.holo.statusTitle">Where the model matters</h2><p data-i18n="study.holo.status">The sample motor has named components that Holo can isolate. An imported STL comes in as one mesh. You can inspect its shape, but selecting a bearing independently requires a model that identifies the bearing as a separate part.</p></div>
+          <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="chronos.html">Chronos ↗</a></aside>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="case-footer">
+      <div class="case-container">
+        <span>© 2026 Kenvara Solivo</span
+        ><a href="mailto:kenvara.solivo@gmail.com" data-i18n="case.contact"
+          >Contact</a
+        ><a href="index.html#work" data-i18n="case.all">Selected work</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/case-study.js"></script>
+  </body>
+</html>

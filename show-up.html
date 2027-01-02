@@ -12,12 +12,12 @@
     <title>Show Up case study | Kenvara Solivo</title>
     <meta
       name="description"
-      content="How Kenvara Solivo contributed to Show Up with a small team, from product concept and UX to full-stack development, deployment, and iteration."
+      content="Show Up is a social app for discovering local plans and meeting people offline. How I helped design, build and deploy it with a small team."
     />
     <meta property="og:title" content="Show Up case study | Kenvara Solivo" />
     <meta
       property="og:description"
-      content="A social app built with a small team, from concept and UX to frontend, backend, and deployment."
+      content="Show Up is a social app for discovering local plans and meeting people offline. How I helped design, build and deploy it with a small team."
     />
     <meta property="og:type" content="article" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,14 +71,8 @@
 <p class="case-role" data-i18n="show.kicker">
                 Small team · Full-stack engineering
               </p><p class="case-date"><time datetime="2026-07" data-i18n="date.showup">Jul 2026 – Present</time></p>
-              <p class="case-lede" data-i18n="show.lede">
-                Making it easier to discover plans and meet people offline.
-              </p>
-              <p class="case-summary" data-i18n="show.summary">
-                Working with a small team, I contributed across product
-                concept, UX, branding, frontend, backend, deployment, and
-                iteration.
-              </p>
+              <p class="case-lede" data-i18n="show.lede">Find a plan nearby. Sign in when you’re ready to go.</p>
+              <p class="case-summary" data-i18n="show.summary">Show Up is a social app designed to get people together offline. I worked with a small team on the concept, brand, UX, frontend, backend and deployment. One decision shaped the sign-up flow. People should only have to tap Going once.</p>
               <div class="case-actions">
                 <a
                   class="case-button case-button-primary"
@@ -134,7 +128,7 @@
             <h2 data-i18n="show.context.title">When should we ask people to sign in?</h2>
           </div>
           <div class="case-story-copy">
-            <p data-i18n="show.context.body">Someone looking for a plan needs to know what’s nearby before deciding whether to join. We let visitors explore the map and group pages freely. An account becomes necessary when someone wants to take part.</p>
+            <p data-i18n="show.context.body">Imagine opening a link to a Saturday walk. You want to check where it starts and who’s organizing it. Asking for an account first would make you commit before you know whether the plan fits. We kept discovery open and moved sign-in to the moment you decide to join.</p>
           </div>
         </div>
       </section>
@@ -152,7 +146,7 @@
               <ol class="workflow-map" aria-hidden="true"><li data-workflow-node="0"><span data-i18n="show.d1.name">Discover</span></li><li data-workflow-node="1"><span data-i18n="show.d2.name">Choose a plan</span></li><li data-workflow-node="2"><span data-i18n="show.d3.name">Confirm RSVP</span></li></ol>
               <section class="workflow-panel" id="step-0" data-workflow-panel="0">
                 <h3 data-i18n="show.d1.title">Start with the map.</h3>
-                <p data-i18n="show.d1.body">Visitors can explore local plans on a MapLibre map and open a group page without creating an account.</p>
+                <p data-i18n="show.d1.body">Distance matters when you’re deciding whether to go. The map shows where plans are happening, while the list lets you compare them by time or distance. On mobile, switching views keeps the same search.</p>
               </section>
               <section class="workflow-panel" id="step-1" data-workflow-panel="1">
                 <h3 data-i18n="show.d2.title">Remember the selected event.</h3>
@@ -167,12 +161,19 @@
         </div>
       </section>
 
+      <section class="case-story study-engineering">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="show.detail.title">What should a shared link remember?</h2></div>
+          <div class="case-story-copy"><p data-i18n="show.detail.body">If I send a friend my search, they should get the same filters. They have little use for my exact zoom level or how far I scrolled. We put the filters in the URL and kept the map position, list position and mobile view in memory for the current tab. That also lets me open a plan and come back to where I was.</p></div>
+        </div>
+      </section>
+
       <section class="case-close">
         <div class="case-container case-close-grid">
           <div>
 
-            <h2 data-i18n="show.result.title">A different rule for joining groups.</h2>
-            <p data-i18n="show.result.body">Joining a group creates a pending membership request. Replaying the same request after login must never cancel an earlier one, so the server inserts a request instead of toggling membership.</p>
+            <h2 data-i18n="show.result.title">A second click could undo the first.</h2>
+            <p data-i18n="show.result.body">Joining a group needs approval. If an old sign-in link runs the same action twice, a button that toggles membership could withdraw a pending request. We made the server create a request only when one doesn’t already exist. Reopening the link leaves the original request in place.</p>
           </div>
           <div class="case-next">
             <span data-i18n="case.next">Next case study</span

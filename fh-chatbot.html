@@ -52,7 +52,9 @@
         <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
         <div class="study-intro">
           <div><h1>FH Aachen Chatbot</h1><p data-i18n="study.chatbot.role" class="case-role">University team project · Frontend engineering</p><p class="case-date"><time datetime="2025-10" data-i18n="date.chatbot">Oct 2025 – Feb 2026</time></p></div>
-          <div><p data-i18n="study.chatbot.lede" class="case-lede">A clearer way to learn with AI.</p><p data-i18n="study.chatbot.summary" class="case-summary">An AI tutor for students at FH Aachen. I worked on the frontend: breaking up the chat interface, connecting authenticated APIs, and making responses stream into the conversation.</p><a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a></div>
+          <div><p data-i18n="study.chatbot.lede" class="case-lede">What should a student see while the tutor is thinking?</p><p data-i18n="study.chatbot.summary" class="case-summary">An AI tutor for students at FH Aachen. I worked on the frontend: breaking up the chat interface, connecting authenticated APIs, and making responses stream into the conversation.</p><div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>
+          </div></div>
         </div>
         <figure class="study-cover">
           <img src="images/project/chatbot.webp" width="1600" height="786" alt="FH Aachen Chatbot project overview" fetchpriority="high" decoding="async" />
@@ -68,14 +70,14 @@
       </section>
       <section class="case-story" id="story">
         <div class="case-container case-story-grid">
-          <div><h2 data-i18n="study.chatbot.problemTitle">Help within the course.</h2></div>
-          <div class="case-story-copy"><p data-i18n="study.chatbot.problem">The chatbot helps students ask questions about their coursework. It uses selected course documents and retrieves relevant material as context for an AI-generated answer. The interface needs to make that conversation easy to follow, including the time spent waiting for a response.</p></div>
+          <div><h2 data-i18n="study.chatbot.problemTitle">A blank chat looks stuck.</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.chatbot.problem">Between sending a question and seeing an answer, the tutor retrieves course material and starts generating a reply. A student needs to know whether the request is still running, the answer has started or something went wrong. I built those distinctions into the Vue interface.</p></div>
         </div>
       </section>
       <section class="study-workflow" aria-labelledby="workflow-heading">
         <div class="case-container">
           <h2 data-i18n="study.chatbot.workflowTitle" id="workflow-heading">From question to answer.</h2>
-          <p data-i18n="study.chatbot.workflowIntro" class="study-section-intro">Explore how the conversation works. My contribution focused on the frontend around this flow.</p>
+          <p data-i18n="study.chatbot.workflowIntro" class="study-section-intro">A student asks about a lecture slide. Here’s what happens in the interface while the tutor prepares a reply.</p>
           <div class="workflow" data-workflow>
             <div class="workflow-controls" role="group" aria-label="Explore workflow">
               <button type="button" data-workflow-step="0" aria-controls="workflow-panel-0" aria-pressed="true"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.chatbot.step0.name">Choose context</span><span aria-hidden="true">↗</span></button>
@@ -103,7 +105,7 @@
               <section id="workflow-panel-3" class="workflow-panel" data-workflow-panel="3" aria-labelledby="workflow-title-3">
                 <p class="workflow-artifact" data-i18n="study.chatbot.step3.artifact">Loading → streaming → complete or error</p>
                 <h3 id="workflow-title-3" data-i18n="study.chatbot.step3.title">Keep the state understandable.</h3>
-                <p data-i18n="study.chatbot.step3.body">Loading indicators, request state, and error handling support the conversation from sending to completion. The student can follow up in the same chat.</p>
+                <p data-i18n="study.chatbot.step3.body">When the answer finishes, the interface refreshes the list of documents used and returns focus to the input. If the stream fails, the error appears on the affected message.</p>
               </section>
             </div>
           </div>
@@ -111,32 +113,28 @@
       </section>
       <section class="study-contributions">
         <div class="case-container">
-          <h2 data-i18n="study.chatbot.contributionTitle">My part of the build.</h2>
+          <h2 data-i18n="study.chatbot.contributionTitle">Keeping a conversation readable</h2>
           <div class="study-contribution-list">
             <article>
-              <h3 data-i18n="study.chatbot.contribution0.title">Break up the monolith</h3>
-              <p data-i18n="study.chatbot.contribution0.body">Refactored the monolithic chat component into reusable modules, giving the interface clearer responsibilities and making changes easier to isolate.</p>
+              <h3 data-i18n="study.chatbot.contribution0.title">Separate the request from the screen</h3>
+              <p data-i18n="study.chatbot.contribution0.body">The original Vue component handled the conversation and the API calls together. I moved request handling into reusable composables. That gave the message list, input and loading indicator smaller, clearer jobs.</p>
             </article>
             <article>
-              <h3 data-i18n="study.chatbot.contribution1.title">Separate logic from UI</h3>
-              <p data-i18n="study.chatbot.contribution1.body">Developed Vue composables for business logic and API communication, so chat components could focus on the experience instead of managing every request themselves.</p>
-            </article>
-            <article>
-              <h3 data-i18n="study.chatbot.contribution2.title">Make the wait readable</h3>
-              <p data-i18n="study.chatbot.contribution2.body">Integrated authenticated REST APIs and improved token streaming, loading states, and status feedback within the existing team project.</p>
+              <h3 data-i18n="study.chatbot.contribution1.title">Keep the reader’s place</h3>
+              <p data-i18n="study.chatbot.contribution1.body">Scrolling up loads older messages above the current ones. That changes the height of the chat. The interface measures the difference after Vue renders and adjusts the scroll position by that amount, keeping the same passage in view.</p>
             </article>
           </div>
         </div>
       </section>
       <section class="case-story study-engineering">
         <div class="case-container">
-          <div class="case-story-grid"><div><h2 data-i18n="study.chatbot.engineeringTitle">A focused frontend boundary.</h2></div><div class="case-story-copy"><p data-i18n="study.chatbot.engineering">The wider application includes a Laravel backend, course-document retrieval, and language-model integration. My case study focuses on the Vue frontend and its API boundary. The retrieval system is part of the team application, rather than a system I claim to have built alone.</p></div></div>
+          <div class="case-story-grid"><div><h2 data-i18n="study.chatbot.engineeringTitle">One stream, one message</h2></div><div class="case-story-copy"><p data-i18n="study.chatbot.engineering">The team’s Laravel backend handles retrieval and generation. In Vue I separated request handling from rendering so incoming fragments could extend the current message. That keeps the chat readable even when the answer arrives in many small pieces.</p></div></div>
           <ol class="study-architecture" aria-label="Architecture overview"><li data-i18n="study.chatbot.architecture0">Vue components</li><li data-i18n="study.chatbot.architecture1">Chat composables</li><li data-i18n="study.chatbot.architecture2">Laravel API</li><li data-i18n="study.chatbot.architecture3">Course context + LLM</li></ol>
         </div>
       </section>
       <section class="case-close">
         <div class="case-container case-close-grid">
-          <div><h2 data-i18n="study.chatbot.statusTitle">An existing product, improved.</h2><p data-i18n="study.chatbot.status">This was a collaborative university project. My work demonstrates how I approach an existing codebase: clarify component boundaries, reuse logic, and improve a visible interaction without rebuilding the whole system.</p></div>
+          <div><h2 data-i18n="study.chatbot.statusTitle">A follow-up in the same chat</h2><p data-i18n="study.chatbot.status">Students can start reading before the reply finishes and ask a follow-up in the same conversation. An interrupted request has its own error state, so silence no longer has to stand in for both waiting and failure.</p></div>
           <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="automated-grading.html">Automated Grading ↗</a></aside>
         </div>
       </section>

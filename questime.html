@@ -8,10 +8,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/editorial.css" />
     <link rel="stylesheet" href="/src/case-study.css" />
+    <link rel="stylesheet" href="/src/study-details.css" />
     <title>Questime case study | Kenvara Solivo</title>
     <meta
       name="description"
-      content="Questime is Kenvara Solivo's newest active project: a playful product built around daily quests, six life paths, and collectible companions."
+      content="How Kenvara Solivo designed daily quests, path progression and rewards in Questime."
     />
     <meta property="og:title" content="Questime case study | Kenvara Solivo" />
     <meta
@@ -67,17 +68,9 @@
           <div class="case-hero-grid">
             <div class="case-intro">
               <h1>Questime<span class="case-period">.</span></h1>
-<p class="case-role" data-i18n="quest.kicker">
-                Current focus · My newest project
-              </p><p class="case-date"><time datetime="2026" data-i18n="date.questime">2026</time></p>
-              <p class="case-lede" data-i18n="quest.lede">
-                A more playful way to make progress in everyday life.
-              </p>
-              <p class="case-summary" data-i18n="quest.summary">
-                Questime turns personal growth into an adventure with daily
-                quests, six life paths, and collectible companions. It's one of
-                the products I'm actively working on most.
-              </p>
+<p class="case-role" data-i18n="quest.kicker">Product design and development</p><p class="case-date"><time datetime="2026" data-i18n="date.questime">2026</time></p>
+              <p class="case-lede" data-i18n="quest.lede">What makes a small daily effort feel worth repeating?</p>
+              <p class="case-summary" data-i18n="quest.summary">I built Questime around a daily plan. Players choose real-world quests, earn experience as they finish each one and watch their companions grow over time.</p>
               <div class="case-actions">
                 <a
                   class="case-button case-button-primary"
@@ -136,15 +129,10 @@
         <div class="case-container case-story-grid">
           <div class="case-story-heading">
 
-            <h2 data-i18n="quest.context.title">Small actions should feel like progress.</h2>
+            <h2 data-i18n="quest.context.title">A missed task shouldn’t wipe out a day.</h2>
           </div>
           <div class="case-story-copy">
-            <p data-i18n="quest.context.body">
-              Questime brings game-like structure to everyday goals. Instead of
-              presenting growth as a plain checklist, it gives people quests to
-              complete, paths to explore, and companions to collect along the
-              way.
-            </p>
+            <p data-i18n="quest.context.body">Imagine finishing a run and a reading session but missing the meditation you planned. A single checkmark for the day would hide both things you did. I split the reward into points for each quest and a bonus for the whole plan.</p>
           </div>
         </div>
       </section>
@@ -152,33 +140,31 @@
       <section class="case-decisions">
         <div class="case-container">
 
-          <h2 data-i18n="quest.decisions.title">A simple loop with room to explore.</h2>
+          <h2 data-i18n="quest.decisions.title">Three ways to see progress</h2>
           <div class="case-decision-grid">
             <article>
 
-              <h3 data-i18n="quest.d1.title">Make it daily</h3>
-              <p data-i18n="quest.d1.body">
-                Daily quests give the experience a concrete next action and make
-                progress easier to return to.
-              </p>
+              <h3 data-i18n="quest.d1.title">Reward each quest</h3>
+              <p data-i18n="quest.d1.body">Each completed quest earns XP immediately. The daily bonus gives players a reason to finish the plan while keeping the points they’ve already earned.</p>
             </article>
             <article>
 
-              <h3 data-i18n="quest.d2.title">Give growth direction</h3>
-              <p data-i18n="quest.d2.body">
-                Six life paths let people explore different areas of growth
-                within one coherent product.
-              </p>
+              <h3 data-i18n="quest.d2.title">Show where the effort went</h3>
+              <p data-i18n="quest.d2.body">I grouped quests into six paths. A run counts toward Body and reading toward Mind. The paths show which areas a player has been working on, something a single XP total can’t tell them.</p>
             </article>
             <article>
 
-              <h3 data-i18n="quest.d3.title">Make it memorable</h3>
-              <p data-i18n="quest.d3.body">
-                Collectible companions bring personality and a sense of
-                discovery to the journey.
-              </p>
+              <h3 data-i18n="quest.d3.title">Carry progress into tomorrow</h3>
+              <p data-i18n="quest.d3.body">The daily plan has a short lifespan. I gave collectible companions a longer one so a player can come back tomorrow and see a familiar character develop across many sessions.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="case-story study-engineering">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="quest.detail.title">Counting quests can give the wrong answer.</h2></div>
+          <div class="case-story-copy"><p data-i18n="quest.detail.body">Suppose the plan is a run, reading and meditation. A player runs, reads and does push-ups. That’s three quests finished, but only two from the plan. I check the IDs of the completed quests against the chosen ones. The push-ups earn their own XP while the plan stays at two out of three.</p></div>
         </div>
       </section>
 
@@ -186,12 +172,8 @@
         <div class="case-container case-close-grid">
           <div>
 
-            <h2 data-i18n="quest.result.title">A live product I keep building.</h2>
-            <p data-i18n="quest.result.body">
-              Questime is live, and I'm continuing to work on how its quests,
-              paths, and companions come together as one experience. It's my
-              newest and most playful project.
-            </p>
+            <h2 data-i18n="quest.result.title">A finish line that stays put</h2>
+            <p data-i18n="quest.result.body">Completing the plan unlocks 50 bonus XP. Once the bonus is claimed, Questime marks it as earned and locks the lineup. Players can keep doing other quests without changing what counted as a finished day or collecting the same bonus twice.</p>
           </div>
           <div class="case-next">
             <span data-i18n="case.next">Next case study</span

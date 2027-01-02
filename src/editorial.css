@@ -1625,6 +1625,12 @@ button:active, .nav-contact:active { transform: scale(.96); }
   .nav-inner { column-gap: 6px; }
   .nav-pages { gap: 18px; }
   .nav-end { gap: 4px; }
+  .archive-section { padding-top: 24px; }
+  .archive-section .page-intro > p { display: none; }
+  .archive-sort { margin-top: 24px; }
+  .archive-sort + .archive-toolbar { margin-top: 12px; }
+  .archive-filters button { padding-inline: 10px; }
+  .project-group { margin-top: 36px; }
 }
 @media (max-width: 365px) {
   .wordmark { font-size: 16px; }

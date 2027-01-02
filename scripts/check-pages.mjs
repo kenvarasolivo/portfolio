@@ -1,11 +1,27 @@
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { translations } from '../src/i18n.js';
+import { projectLatestOrder } from '../src/project-dates.js';
 
-const files = ['index.html', 'projects.html', 'about.html', 'show-up.html', 'questime.html', 'chattrolley.html', 'fh-chatbot.html', 'automated-grading.html', 'alur-sekolah.html'];
+const files = ['index.html', 'projects.html', 'about.html', 'show-up.html', 'questime.html', 'chattrolley.html', 'fh-chatbot.html', 'automated-grading.html', 'alur-sekolah.html', 'tuned.html', 'holo.html', 'chronos.html', 'almanac.html', 'fluen.html'];
 const issues = [];
 for (const file of files) {
   const html = await readFile(file, 'utf8');
+  if (file === 'projects.html') {
+    const filters = new Set([...html.matchAll(/data-filter="([^"]+)"/g)].map(match => match[1]));
+    filters.delete('all');
+    const projects = new Set();
+    for (const [, group, body] of html.matchAll(/data-group="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+      if (!filters.delete(group)) issues.push(`Duplicate or unfilterable category: ${group}`);
+      for (const [card, id] of body.matchAll(/<article\b[^>]*data-project="([^"]+)"[^>]*>/g)) {
+        if (!card.includes(`data-category="${group}"`)) issues.push(`Wrong category for ${id}`);
+        if (projects.has(id)) issues.push(`Duplicate project: ${id}`);
+        projects.add(id);
+      }
+    }
+    for (const group of filters) issues.push(`Missing category: ${group}`);
+    for (const id of projectLatestOrder) if (!projects.has(id)) issues.push(`Missing project: ${id}`);
+  }
   if (html.includes('src="/page-ready.js"') &&
       (!html.includes('class="page-loader"') || !html.includes('class="page-loader-line"'))) {
     issues.push(`${file}: page-ready.js requires the shared loading curtain and progress line`);

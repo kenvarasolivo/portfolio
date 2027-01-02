@@ -20,9 +20,13 @@ for (const study of studies) {
   const hasContributions = Boolean(study.contributions?.length);
   const hasEngineering = Boolean(study.engineeringTitle && study.engineering);
   const readKey = isCaseStudy ? 'study.read' : 'study.readOverview';
+  const actions = hasProblem ? `<div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="${readKey}">${escape(studyTranslations[readKey].en)}</a>${study.live ? `
+            <a class="case-button case-button-outline" href="${study.live}" target="_blank" rel="noopener noreferrer" data-i18n="study.live">${studyTranslations['study.live'].en}</a>` : ''}
+          </div>` : '';
   const title = `${study.name} ${isCaseStudy ? 'case study' : 'project overview'} | Kenvara Solivo`;
   const nextStudy = studies.find(({ file }) => file === study.next);
-  const nextLabel = nextStudy?.steps ? 'study.next' : 'study.nextProject';
+  const nextLabel = (!nextStudy || nextStudy.steps) ? 'study.next' : 'study.nextProject';
   const text = (field, tag = 'p', attrs = '') => `<${tag} data-i18n="study.${study.id}.${field}"${attrs ? ` ${attrs}` : ''}>${escape(study[field].en)}</${tag}>`;
   const steps = (study.steps ?? []).map((step, index) => `
               <button type="button" data-workflow-step="${index}" aria-controls="workflow-panel-${index}" aria-pressed="${index === 0}"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.${study.id}.step${index}.name">${escape(step.name.en)}</span><span aria-hidden="true">↗</span></button>`).join('');
@@ -65,7 +69,7 @@ ${header}
         <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
         <div class="study-intro">
           <div><h1>${study.name}</h1>${text('role', 'p', 'class="case-role"')}<p class="case-date"><time datetime="${period.datetime}" data-i18n="date.${project}">${escape(period.en)}</time></p></div>
-          <div>${text('lede', 'p', 'class="case-lede"')}${text('summary', 'p', 'class="case-summary"')}${hasProblem ? `<a class="case-button case-button-primary" href="#story" data-i18n="${readKey}">${escape(studyTranslations[readKey].en)}</a>` : ''}</div>
+          <div>${text('lede', 'p', 'class="case-lede"')}${text('summary', 'p', 'class="case-summary"')}${actions}</div>
         </div>
         <figure class="study-cover">
           <img src="images/project/${study.image}.webp" width="1600" height="786" alt="${study.name} project overview" fetchpriority="high" decoding="async" />

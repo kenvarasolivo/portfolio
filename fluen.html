@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluen case study | Kenvara Solivo</title>
+    <meta name="description" content="How I designed Fluen’s language lessons around recall, open conversation and AI feedback that keeps the learner’s own words visible." />
+    <meta property="og:title" content="Fluen case study | Kenvara Solivo" />
+    <meta property="og:description" content="How I designed Fluen’s language lessons around recall, open conversation and AI feedback that keeps the learner’s own words visible." />
+    <meta property="og:type" content="article" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/editorial.css" />
+    <link rel="stylesheet" href="/src/case-study.css" />
+    <link rel="stylesheet" href="/src/study-details.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="/page-ready.js"></script>
+  </head>
+  <body data-project="fluen" class="case-page study-page">
+    <div class="page-loader" role="status" aria-label="Loading page">
+      <span aria-hidden="true">kenvarasolivo<span class="wordmark-dot"></span></span>
+      <span class="page-loader-line" aria-hidden="true"></span>
+    </div>
+    <a href="#main" class="case-skip" data-i18n="skip">Skip to content</a>
+    <header class="editorial-nav">
+      <nav class="shell nav-inner" aria-label="Primary">
+        <a class="wordmark" href="index.html">kenvarasolivo<span class="wordmark-dot" aria-hidden="true"></span></a>
+        <div class="nav-pages">
+          <a href="index.html" data-i18n="edit.main">Home</a
+          ><a href="projects.html" data-i18n="edit.archive">Projects</a
+          ><a href="about.html" data-i18n="nav.aboutMe">About me</a>
+        </div>
+        <div class="nav-end">
+          <div
+            class="language"
+            data-lang-switch
+            role="group"
+            aria-label="Language"
+          >
+            <button type="button" data-lang="en" aria-label="English">EN</button
+            ><button type="button" data-lang="de" aria-label="Deutsch">
+              DE
+            </button>
+          </div>
+          <a class="nav-contact" href="#contact" data-i18n="case.contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="study-hero case-container">
+        <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
+        <div class="study-intro">
+          <div><h1>Fluen</h1><p data-i18n="study.fluen.role" class="case-role">Product design and full-stack development</p><p class="case-date"><time datetime="2026" data-i18n="date.fluen">2026</time></p></div>
+          <div><p data-i18n="study.fluen.lede" class="case-lede">You know the words. Can you order a coffee?</p><p data-i18n="study.fluen.summary" class="case-summary">I built Fluen to help learners find their own words in everyday conversations. Each lesson starts with a short dialogue, gradually removes the prompts and gives the learner a new reason to speak.</p><div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>
+            <a class="case-button case-button-outline" href="https://fluen-languages.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="study.live">Open project ↗</a>
+          </div></div>
+        </div>
+        <figure class="study-cover">
+          <img src="images/project/fluen.webp" width="1600" height="786" alt="Fluen project overview" fetchpriority="high" decoding="async" />
+          <figcaption data-i18n="study.fluen.caption">I used oversized speech bubbles and a simple invitation to start as a guest. Learners can try a lesson before creating an account.</figcaption>
+        </figure>
+      </section>
+      <section class="case-facts" aria-label="Project facts">
+        <div class="case-container case-facts-grid">
+          <div><span data-i18n="study.team">Context</span><strong data-i18n="study.fluen.team">Independent language learning project</strong></div>
+          <div><span data-i18n="case.scope">Scope</span><strong data-i18n="study.fluen.scope">Lesson design, spaced repetition and AI feedback</strong></div>
+          <div><span data-i18n="case.stack">Built with</span><strong>Next.js · TypeScript · Gemini · Supabase</strong></div>
+        </div>
+      </section>
+      <section class="case-story" id="story">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="study.fluen.problemTitle">The hard part starts when the options disappear.</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.fluen.problem">It’s easy to pick “einen Kaffee” from a row of words while the example is still on screen. At the counter, the only prompt is “Was möchten Sie trinken?” I designed the lesson around that moment, when the learner has to come up with a reply.</p></div>
+        </div>
+      </section>
+      <section class="study-workflow" aria-labelledby="workflow-heading">
+        <div class="case-container">
+          <h2 data-i18n="study.fluen.workflowTitle" id="workflow-heading">One visit to the café</h2>
+          <p data-i18n="study.fluen.workflowIntro" class="study-section-intro">I kept the setting familiar and changed how much help the learner gets on each pass.</p>
+          <div class="workflow" data-workflow>
+            <div class="workflow-controls" role="group" aria-label="Explore workflow">
+              <button type="button" data-workflow-step="0" aria-controls="workflow-panel-0" aria-pressed="true"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.fluen.step0.name">Build</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="1" aria-controls="workflow-panel-1" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.fluen.step1.name">Recall</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="2" aria-controls="workflow-panel-2" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.fluen.step2.name">Adapt</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="workflow-stage">
+              <ol class="workflow-map" aria-label="Workflow illustration"><li data-workflow-node="0" class="is-current"><span data-i18n="study.fluen.step0.name">Build</span></li><li data-workflow-node="1"><span data-i18n="study.fluen.step1.name">Recall</span></li><li data-workflow-node="2"><span data-i18n="study.fluen.step2.name">Adapt</span></li></ol>
+              <section id="workflow-panel-0" class="workflow-panel" data-workflow-panel="0" aria-labelledby="workflow-title-0">
+                <p class="workflow-artifact" data-i18n="study.fluen.step0.artifact">Guided dialogue</p>
+                <h3 id="workflow-title-0" data-i18n="study.fluen.step0.title">Give the phrase a purpose.</h3>
+                <p data-i18n="study.fluen.step0.body">The learner reads the exchange and assembles three replies to order coffee, add a slice of cake and ask for the bill. A short tip explains why “der Kaffee” becomes “einen Kaffee” in the order.</p>
+              </section>
+              <section id="workflow-panel-1" class="workflow-panel" data-workflow-panel="1" aria-labelledby="workflow-title-1">
+                <p class="workflow-artifact" data-i18n="study.fluen.step1.artifact">Without the word bank</p>
+                <h3 id="workflow-title-1" data-i18n="study.fluen.step1.title">Ask the same question again.</h3>
+                <p data-i18n="study.fluen.step1.body">This time the learner writes the reply from memory. If they need a hint, they can finish the exchange. I use that hint to decide when the sentence should come back for another try.</p>
+              </section>
+              <section id="workflow-panel-2" class="workflow-panel" data-workflow-panel="2" aria-labelledby="workflow-title-2">
+                <p class="workflow-artifact" data-i18n="study.fluen.step2.artifact">Optional AI conversation</p>
+                <h3 id="workflow-title-2" data-i18n="study.fluen.step2.title">Change the order.</h3>
+                <p data-i18n="study.fluen.step2.body">The new goal is to order something other than coffee and ask what it costs. Repeating the example won’t finish the task. The learner can reuse “Ich hätte gern …” and decide how to complete the sentence.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="study-contributions">
+        <div class="case-container">
+          <h2 data-i18n="study.fluen.contributionTitle">What counts as progress?</h2>
+          <div class="study-contribution-list">
+            <article>
+              <h3 data-i18n="study.fluen.contribution0.title">Schedule each reply separately</h3>
+              <p data-i18n="study.fluen.contribution0.body">Someone might remember the order but need help asking for the bill. I bring the difficult line back after ten minutes. With each successful unaided review, the interval grows from one day to three, seven, fourteen and finally thirty days.</p>
+            </article>
+            <article>
+              <h3 data-i18n="study.fluen.contribution1.title">Let the conversation flow</h3>
+              <p data-i18n="study.fluen.contribution1.body">In writing practice, a correction is the point of the exercise. In conversation, it can interrupt a thought. I made corrections available on request in chat so the learner can finish ordering first.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="case-story study-engineering">
+        <div class="case-container">
+          <div class="case-story-grid"><div><h2 data-i18n="study.fluen.engineeringTitle">A correction you can trace back to your draft</h2></div><div class="case-story-copy"><p data-i18n="study.fluen.engineering">In free writing, I ask Gemini for the original line, a correction and an explanation. The server checks every original line against the submitted text and rejects reviews that drop a line or fill a blank paragraph. That lets me highlight individual edits in place while preserving the learner’s draft.</p></div></div>
+        </div>
+      </section>
+      <section class="case-close">
+        <div class="case-container case-close-grid">
+          <div><h2 data-i18n="study.fluen.statusTitle">What learners can practice today</h2><p data-i18n="study.fluen.status">Fluen offers 18 illustrated dialogues each for German and Mandarin Chinese. Mandarin practice uses Pinyin only. Learners can type or dictate a reply, edit the transcript and send it for feedback. Fluen evaluates the text and doesn’t score pronunciation.</p></div>
+          <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="fh-chatbot.html">FH Aachen Chatbot ↗</a></aside>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="case-footer">
+      <div class="case-container">
+        <span>© 2026 Kenvara Solivo</span
+        ><a href="mailto:kenvara.solivo@gmail.com" data-i18n="case.contact"
+          >Contact</a
+        ><a href="index.html#work" data-i18n="case.all">Selected work</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/case-study.js"></script>
+  </body>
+</html>

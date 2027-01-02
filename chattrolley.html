@@ -74,15 +74,8 @@
 <p class="case-role" data-i18n="chat.kicker">
                 Business-specific AI assistants · Applied AI
               </p><p class="case-date"><time datetime="2026" data-i18n="date.chattrolley">2026</time></p>
-              <p class="case-lede" data-i18n="chat.lede">
-                Specialized AI assistants for small and medium businesses.
-              </p>
-              <p class="case-summary" data-i18n="chat.summary">
-                Chattrolley uses a business's own product data to tailor an AI
-                assistant to its catalog. Customers can ask questions, get
-                relevant in-stock recommendations, and continue to the
-                business's existing checkout.
-              </p>
+              <p class="case-lede" data-i18n="chat.lede">A shopping assistant that checks what’s in stock.</p>
+              <p class="case-summary" data-i18n="chat.summary">I built Chattrolley to give small and medium businesses an AI assistant grounded in their own data. For a shop, that meant deciding which parts of a recommendation the model could write and which details had to come directly from the catalog.</p>
               <div class="case-actions">
                 <a
                   class="case-button case-button-primary"
@@ -137,10 +130,10 @@
         <div class="case-container case-story-grid">
           <div class="case-story-heading">
 
-            <h2 data-i18n="chat.context.title">Which products can the assistant recommend?</h2>
+            <h2 data-i18n="chat.context.title">“Do you have it in blue?”</h2>
           </div>
           <div class="case-story-copy">
-            <p data-i18n="chat.context.body">A plausible answer can still send a shopper to an item that’s sold out. I separated the model’s job of understanding the request from the server’s job of deciding which products can appear as cards.</p>
+            <p data-i18n="chat.context.body">A shopper might start with a jacket, add a budget and then ask about color. That last question makes sense only in context. I wanted people to refine a search in their own words while keeping every product card tied to something the shop actually sells.</p>
           </div>
         </div>
       </section>
@@ -157,12 +150,12 @@
             <div class="workflow-stage">
               <ol class="workflow-map" aria-hidden="true"><li data-workflow-node="0"><span data-i18n="chat.d1.name">Catalog context</span></li><li data-workflow-node="1"><span data-i18n="chat.d2.name">Stock check</span></li><li data-workflow-node="2"><span data-i18n="chat.d3.name">Checkout</span></li></ol>
               <section class="workflow-panel" id="step-0" data-workflow-panel="0">
-                <h3 data-i18n="chat.d1.title">Start with the shop’s inventory.</h3>
-                <p data-i18n="chat.d1.body">The chat API sends the model the merchant’s catalog alongside recent messages. Each item includes an ID, price, sizes, colors and stock, so a follow-up question can refer to the same selection.</p>
+                <h3 data-i18n="chat.d1.title">Keep the jacket and the budget.</h3>
+                <p data-i18n="chat.d1.body">The server reads recent customer messages to work out the category, budget, color and size. Asking for blue narrows the search. Switching from jackets to shoes clears the earlier filters so a jacket size won’t carry over.</p>
               </section>
               <section class="workflow-panel" id="step-1" data-workflow-panel="1">
                 <h3 data-i18n="chat.d2.title">Check each suggested ID.</h3>
-                <p data-i18n="chat.d2.body">The model returns a reply and product IDs. The server checks those IDs against the merchant’s in-stock items. An unknown or sold-out item cannot become a product card.</p>
+                <p data-i18n="chat.d2.body">I give the model a selection of active, in-stock items and ask it to return up to three IDs with its reply. The server rejects the entire suggestion if even one ID falls outside that selection.</p>
               </section>
               <section class="workflow-panel" id="step-2" data-workflow-panel="2">
                 <h3 data-i18n="chat.d3.title">Use the shop’s product details.</h3>
@@ -173,21 +166,26 @@
         </div>
       </section>
 
+      <section class="case-story study-engineering">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="chat.detail.title">What if the model times out?</h2></div>
+          <div class="case-story-copy"><p data-i18n="chat.detail.body">I build a reply from catalog matches before calling the model. A valid AI response can replace it. If the call times out or returns an unknown product ID, the shopper still gets the catalog response and any matching cards. The same fallback covers both failures.</p></div>
+        </div>
+      </section>
+
       <section class="case-close">
         <div class="case-container case-close-grid">
           <div>
 
-            <h2 data-i18n="chat.result.title">When the assistant is unavailable.</h2>
-            <p data-i18n="chat.result.body">If the AI request fails, the API returns a localized message with two options. Shoppers can retry or browse the store directly. Product discovery still works without a generated reply.</p>
+            <h2 data-i18n="chat.result.title">Where the stock check ends</h2>
+            <p data-i18n="chat.result.body">A product card reflects the catalog when the shopper asks. It doesn’t reserve the last jacket. I kept checkout with the merchant so the shop handles the final purchase, even if stock changes during the conversation.</p>
           </div>
           <div class="case-next">
             <span data-i18n="case.next">Next case study</span
-            ><a href="show-up.html"
-              >Show Up <span aria-hidden="true">↗</span></a
+            ><a href="tuned.html"
+              >Tuned <span aria-hidden="true">↗</span></a
             >
-            <p data-i18n="chat.next.body">
-              A social app built with a small team, from idea to deployment.
-            </p>
+            <p data-i18n="chat.next.body">How I designed a taste comparison friends can try in three picks.</p>
           </div>
         </div>
       </section>

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alur Sekolah project overview | Kenvara Solivo</title>
-    <meta name="description" content="My contributions to Alur Sekolah, from feature discussions and user flows to branding and frontend development with React and TypeScript." />
-    <meta property="og:title" content="Alur Sekolah project overview | Kenvara Solivo" />
-    <meta property="og:description" content="My contributions to Alur Sekolah, from feature discussions and user flows to branding and frontend development with React and TypeScript." />
+    <title>Alur Sekolah case study | Kenvara Solivo</title>
+    <meta name="description" content="Alur Sekolah is an all-in-one school app for teachers, students and families in Indonesia." />
+    <meta property="og:title" content="Alur Sekolah case study | Kenvara Solivo" />
+    <meta property="og:description" content="Alur Sekolah is an all-in-one school app for teachers, students and families in Indonesia." />
     <meta property="og:type" content="article" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/editorial.css" />
@@ -52,7 +52,9 @@
         <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
         <div class="study-intro">
           <div><h1>Alur Sekolah</h1><p data-i18n="study.alur.role" class="case-role">Frontend development · UI/UX · Branding</p><p class="case-date"><time datetime="2026" data-i18n="date.alur">2026</time></p></div>
-          <div><p data-i18n="study.alur.lede" class="case-lede">One school day, two perspectives.</p><p data-i18n="study.alur.summary" class="case-summary">Teachers record attendance and set assignments. Families check what’s due and catch up on class news. I helped design and build the web interface for both.</p><a class="case-button case-button-primary" href="#story" data-i18n="study.readOverview">Explore the overview</a></div>
+          <div><p data-i18n="study.alur.lede" class="case-lede">One school day, two perspectives.</p><p data-i18n="study.alur.summary" class="case-summary">Alur Sekolah is an all-in-one school app for teachers, students and families in Indonesia. I helped design and build the web interface for everyday tasks like taking attendance, setting homework and checking grades.</p><div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>
+          </div></div>
         </div>
         <figure class="study-cover">
           <img src="images/project/alurssekolah.webp" width="1600" height="786" alt="Alur Sekolah project overview" fetchpriority="high" decoding="async" />
@@ -68,43 +70,66 @@
       </section>
       <section class="case-story" id="story">
         <div class="case-container case-story-grid">
-          <div><h2 data-i18n="study.alur.problemTitle">Different tasks, shared data.</h2></div>
-          <div class="case-story-copy"><p data-i18n="study.alur.problem">A teacher needs to see a whole class at once. A parent needs to find one child’s assignments and grades. The design challenge was deciding what each person should see first.</p></div>
+          <div><h2 data-i18n="study.alur.problemTitle">Whose day starts with a class list?</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.alur.problem">Taking attendance means working through an entire class. Checking homework means finding one child’s next deadline. I mapped both routines before designing the navigation, so the teacher’s need for a class overview wouldn’t force families to search through one.</p></div>
+        </div>
+      </section>
+      <section class="study-workflow" aria-labelledby="workflow-heading">
+        <div class="case-container">
+          <h2 data-i18n="study.alur.workflowTitle" id="workflow-heading">One assignment, two starting points</h2>
+          <p data-i18n="study.alur.workflowIntro" class="study-section-intro">Follow a homework assignment from the classroom to a family with two children at the school.</p>
+          <div class="workflow" data-workflow>
+            <div class="workflow-controls" role="group" aria-label="Explore workflow">
+              <button type="button" data-workflow-step="0" aria-controls="workflow-panel-0" aria-pressed="true"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.alur.step0.name">Set work</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="1" aria-controls="workflow-panel-1" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.alur.step1.name">Find work</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="2" aria-controls="workflow-panel-2" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.alur.step2.name">Check due date</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="workflow-stage">
+              <ol class="workflow-map" aria-label="Workflow illustration"><li data-workflow-node="0" class="is-current"><span data-i18n="study.alur.step0.name">Set work</span></li><li data-workflow-node="1"><span data-i18n="study.alur.step1.name">Find work</span></li><li data-workflow-node="2"><span data-i18n="study.alur.step2.name">Check due date</span></li></ol>
+              <section id="workflow-panel-0" class="workflow-panel" data-workflow-panel="0" aria-labelledby="workflow-title-0">
+                <p class="workflow-artifact" data-i18n="study.alur.step0.artifact">Teacher · Class page</p>
+                <h3 id="workflow-title-0" data-i18n="study.alur.step0.title">Start with the class.</h3>
+                <p data-i18n="study.alur.step0.body">The teacher opens assignments inside the class page. The class is already known, so the teacher can focus on the instructions, whether to collect submissions and when the work is due.</p>
+              </section>
+              <section id="workflow-panel-1" class="workflow-panel" data-workflow-panel="1" aria-labelledby="workflow-title-1">
+                <p class="workflow-artifact" data-i18n="study.alur.step1.artifact">Family · Selected child</p>
+                <h3 id="workflow-title-1" data-i18n="study.alur.step1.title">Keep the same child selected.</h3>
+                <p data-i18n="study.alur.step1.body">If a parent has already picked one child on the home screen, asking again on the assignments page creates a chance to check the wrong list. Both screens use the same selection. Parents can switch children directly from the list.</p>
+              </section>
+              <section id="workflow-panel-2" class="workflow-panel" data-workflow-panel="2" aria-labelledby="workflow-title-2">
+                <p class="workflow-artifact" data-i18n="study.alur.step2.artifact">Assignment · Deadline</p>
+                <h3 id="workflow-title-2" data-i18n="study.alur.step2.title">Make a missing deadline explicit.</h3>
+                <p data-i18n="study.alur.step2.body">A blank date can mean the page is still loading or the teacher set no deadline. The interface says “No due date” when the field is empty. Otherwise it shows the date and the cutoff at 23:59 Western Indonesian Time.</p>
+              </section>
+            </div>
+          </div>
         </div>
       </section>
       <section class="study-contributions">
         <div class="case-container">
-          <h2 data-i18n="study.alur.contributionTitle">My contributions.</h2>
+          <h2 data-i18n="study.alur.contributionTitle">My part of the web app</h2>
           <div class="study-contribution-list">
             <article>
-              <h3 data-i18n="study.alur.contribution0.title">Product value and features</h3>
-              <p data-i18n="study.alur.contribution0.body">I discussed with the team which everyday problems Alur could solve for teachers and families and which features would make the biggest difference to each group.</p>
+              <h3 data-i18n="study.alur.contribution0.title">Plan around daily routines</h3>
+              <p data-i18n="study.alur.contribution0.body">I mapped how a teacher records attendance and how a family checks assignments. In feature discussions, those paths gave us a practical way to decide what belonged on each first screen and what could wait until someone opened a detail view.</p>
             </article>
             <article>
-              <h3 data-i18n="study.alur.contribution1.title">Brand identity</h3>
-              <p data-i18n="study.alur.contribution1.body">I helped define the visual identity and carried its colors and typography from the public website into the school workspace.</p>
-            </article>
-            <article>
-              <h3 data-i18n="study.alur.contribution2.title">User flows and UI/UX</h3>
-              <p data-i18n="study.alur.contribution2.body">I mapped the steps teachers take to record attendance and families take to check assignments. I used those flows to design the navigation and page layouts.</p>
-            </article>
-            <article>
-              <h3 data-i18n="study.alur.contribution3.title">Frontend development</h3>
-              <p data-i18n="study.alur.contribution3.body">I translated the designs into React components with TypeScript, building layouts that adapt to different screen sizes.</p>
+              <h3 data-i18n="study.alur.contribution1.title">Carry the design into the product</h3>
+              <p data-i18n="study.alur.contribution1.body">I helped shape the visual identity, brought the website’s colors and typography into the school workspace and implemented responsive React components in TypeScript.</p>
             </article>
           </div>
         </div>
       </section>
       <section class="case-story study-engineering">
         <div class="case-container">
-          <div class="case-story-grid"><div><h2 data-i18n="study.alur.engineeringTitle">From API to interface.</h2></div><div class="case-story-copy"><p data-i18n="study.alur.engineering">The web app uses types generated from the FastAPI OpenAPI schema. When an endpoint changes, TypeScript can flag components that still expect the old response. TanStack Query caches the data and handles refetching as users move between views.</p></div></div>
+          <div class="case-story-grid"><div><h2 data-i18n="study.alur.engineeringTitle">Catching changes to grade data</h2></div><div class="case-story-copy"><p data-i18n="study.alur.engineering">A change to the format of a grade can affect multiple screens. The web app generates TypeScript types from the FastAPI schema, so a change can surface in the affected components during development. TanStack Query handles fetching and caching as people move between views.</p></div></div>
           <ol class="study-architecture" aria-label="Architecture overview"><li data-i18n="study.alur.architecture0">FastAPI</li><li data-i18n="study.alur.architecture1">OpenAPI types</li><li data-i18n="study.alur.architecture2">TanStack Query</li><li data-i18n="study.alur.architecture3">React components</li></ol>
         </div>
       </section>
       <section class="case-close">
         <div class="case-container case-close-grid">
           <div><h2 data-i18n="study.alur.statusTitle">My role on the team</h2><p data-i18n="study.alur.status">My work on Alur Sekolah ended in 2026. I contributed to feature discussions, design and frontend implementation. The web and mobile apps shared the team’s backend.</p></div>
-          <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="fh-chatbot.html">FH Aachen Chatbot ↗</a></aside>
+          <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="show-up.html">Show Up ↗</a></aside>
         </div>
       </section>
     </main>

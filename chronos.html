@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chronos case study | Kenvara Solivo</title>
+    <meta name="description" content="I built Chronos to connect goals to the tasks and habits that move them forward. A task can start as a line of text and take a place on the calendar once I know when to do it." />
+    <meta property="og:title" content="Chronos case study | Kenvara Solivo" />
+    <meta property="og:description" content="I built Chronos to connect goals to the tasks and habits that move them forward. A task can start as a line of text and take a place on the calendar once I know when to do it." />
+    <meta property="og:type" content="article" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/editorial.css" />
+    <link rel="stylesheet" href="/src/case-study.css" />
+    <link rel="stylesheet" href="/src/study-details.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="/page-ready.js"></script>
+  </head>
+  <body data-project="chronos" class="case-page study-page">
+    <div class="page-loader" role="status" aria-label="Loading page">
+      <span aria-hidden="true">kenvarasolivo<span class="wordmark-dot"></span></span>
+      <span class="page-loader-line" aria-hidden="true"></span>
+    </div>
+    <a href="#main" class="case-skip" data-i18n="skip">Skip to content</a>
+    <header class="editorial-nav">
+      <nav class="shell nav-inner" aria-label="Primary">
+        <a class="wordmark" href="index.html">kenvarasolivo<span class="wordmark-dot" aria-hidden="true"></span></a>
+        <div class="nav-pages">
+          <a href="index.html" data-i18n="edit.main">Home</a
+          ><a href="projects.html" data-i18n="edit.archive">Projects</a
+          ><a href="about.html" data-i18n="nav.aboutMe">About me</a>
+        </div>
+        <div class="nav-end">
+          <div
+            class="language"
+            data-lang-switch
+            role="group"
+            aria-label="Language"
+          >
+            <button type="button" data-lang="en" aria-label="English">EN</button
+            ><button type="button" data-lang="de" aria-label="Deutsch">
+              DE
+            </button>
+          </div>
+          <a class="nav-contact" href="#contact" data-i18n="case.contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="study-hero case-container">
+        <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
+        <div class="study-intro">
+          <div><h1>Chronos</h1><p data-i18n="study.chronos.role" class="case-role">Product design and full-stack development</p><p class="case-date"><time datetime="2026" data-i18n="date.chronos">2026</time></p></div>
+          <div><p data-i18n="study.chronos.lede" class="case-lede">Where does a long-term goal fit today?</p><p data-i18n="study.chronos.summary" class="case-summary">I built Chronos to connect goals to the tasks and habits that move them forward. A task can start as a line of text and take a place on the calendar once I know when to do it.</p><div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>
+            <a class="case-button case-button-outline" href="https://chronos-eight-xi.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="study.live">Open project ↗</a>
+          </div></div>
+        </div>
+        <figure class="study-cover">
+          <img src="images/project/chronos.webp" width="1600" height="786" alt="Chronos project overview" fetchpriority="high" decoding="async" />
+          <figcaption data-i18n="study.chronos.caption">Today puts the next task, the day’s schedule and habit checks within reach of each other.</figcaption>
+        </figure>
+      </section>
+      <section class="case-facts" aria-label="Project facts">
+        <div class="case-container case-facts-grid">
+          <div><span data-i18n="study.team">Context</span><strong data-i18n="study.chronos.team">Personal planning tool</strong></div>
+          <div><span data-i18n="case.scope">Scope</span><strong data-i18n="study.chronos.scope">Daily planning, focus and sync</strong></div>
+          <div><span data-i18n="case.stack">Built with</span><strong>Next.js · TypeScript · IndexedDB · PostgreSQL</strong></div>
+        </div>
+      </section>
+      <section class="case-story" id="story">
+        <div class="case-container case-story-grid">
+          <div><h2 data-i18n="study.chronos.problemTitle">Writing it down is the easy part.</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.chronos.problem">Take a goal like preparing for an exam. Working through a past paper needs a block of time. Reviewing flashcards is something to repeat. Treating both as calendar events means planning every repetition. Putting both on a list hides the time the paper will take.</p></div>
+        </div>
+      </section>
+      <section class="study-workflow" aria-labelledby="workflow-heading">
+        <div class="case-container">
+          <h2 data-i18n="study.chronos.workflowTitle" id="workflow-heading">Planning an exam week</h2>
+          <p data-i18n="study.chronos.workflowIntro" class="study-section-intro">Here’s how I’d use one goal to organize two different kinds of work.</p>
+          <div class="workflow" data-workflow>
+            <div class="workflow-controls" role="group" aria-label="Explore workflow">
+              <button type="button" data-workflow-step="0" aria-controls="workflow-panel-0" aria-pressed="true"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.chronos.step0.name">Capture</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="1" aria-controls="workflow-panel-1" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.chronos.step1.name">Schedule</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-workflow-step="2" aria-controls="workflow-panel-2" aria-pressed="false"><span aria-hidden="true" class="workflow-indicator"></span><span data-i18n="study.chronos.step2.name">Repeat</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="workflow-stage">
+              <ol class="workflow-map" aria-label="Workflow illustration"><li data-workflow-node="0" class="is-current"><span data-i18n="study.chronos.step0.name">Capture</span></li><li data-workflow-node="1"><span data-i18n="study.chronos.step1.name">Schedule</span></li><li data-workflow-node="2"><span data-i18n="study.chronos.step2.name">Repeat</span></li></ol>
+              <section id="workflow-panel-0" class="workflow-panel" data-workflow-panel="0" aria-labelledby="workflow-title-0">
+                <p class="workflow-artifact" data-i18n="study.chronos.step0.artifact">To-do list</p>
+                <h3 id="workflow-title-0" data-i18n="study.chronos.step0.title">Start with a single line.</h3>
+                <p data-i18n="study.chronos.step0.body">I can type “Solve last year’s paper” and press Enter. I kept dates and goal selection out of this first step. Highlighting the task later leaves the order of the list intact.</p>
+              </section>
+              <section id="workflow-panel-1" class="workflow-panel" data-workflow-panel="1" aria-labelledby="workflow-title-1">
+                <p class="workflow-artifact" data-i18n="study.chronos.step1.artifact">Calendar</p>
+                <h3 id="workflow-title-1" data-i18n="study.chronos.step1.title">Reserve time for the paper.</h3>
+                <p data-i18n="study.chronos.step1.body">Opening the task lets me link it to the exam and schedule it. The calendar reads the same task, so changing the plan doesn’t leave a second copy to update.</p>
+              </section>
+              <section id="workflow-panel-2" class="workflow-panel" data-workflow-panel="2" aria-labelledby="workflow-title-2">
+                <p class="workflow-artifact" data-i18n="study.chronos.step2.artifact">Daily habit</p>
+                <h3 id="workflow-title-2" data-i18n="study.chronos.step2.title">Give revision a different rhythm.</h3>
+                <p data-i18n="study.chronos.step2.body">I link flashcard practice to the same goal as a habit. Each check belongs to a local calendar day, so I can record a session whenever I find a spare moment.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="case-story study-engineering">
+        <div class="case-container">
+          <div class="case-story-grid"><div><h2 data-i18n="study.chronos.engineeringTitle">One link, editable from either end</h2></div><div class="case-story-copy"><p data-i18n="study.chronos.engineering">A goal can change while I’m reviewing the week or editing a single task. I made the goal store the IDs of its tasks and habits. Both editors update that list, so there’s only one answer to the question of what belongs to the goal.</p></div></div>
+        </div>
+      </section>
+      <section class="case-close">
+        <div class="case-container case-close-grid">
+          <div><h2 data-i18n="study.chronos.statusTitle">What happens mid-session?</h2><p data-i18n="study.chronos.status">I added a place to jot down a thought without leaving Focus. Its draft stays on the device, separate from the open journal draft. Once saved, the thought appears in the journal for later review.</p></div>
+          <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="almanac.html">Almanac ↗</a></aside>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="case-footer">
+      <div class="case-container">
+        <span>© 2026 Kenvara Solivo</span
+        ><a href="mailto:kenvara.solivo@gmail.com" data-i18n="case.contact"
+          >Contact</a
+        ><a href="index.html#work" data-i18n="case.all">Selected work</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/case-study.js"></script>
+  </body>
+</html>

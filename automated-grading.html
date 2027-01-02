@@ -52,7 +52,9 @@
         <a href="projects.html" class="case-back" data-i18n="study.back">← Back to projects</a>
         <div class="study-intro">
           <div><h1>Automated Grading</h1><p data-i18n="study.grading.role" class="case-role">Solo university project · Full-stack &amp; Applied AI</p><p class="case-date"><time datetime="2026" data-i18n="date.robustabgabe">2026</time></p></div>
-          <div><p data-i18n="study.grading.lede" class="case-lede">From submission to a reviewable grade.</p><p data-i18n="study.grading.summary" class="case-summary">I designed and built an assessment workflow for programming assignments from end to end. It turns assignment sheets into rubrics, runs code in Docker, and drafts feedback for a lecturer to review.</p><a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a></div>
+          <div><p data-i18n="study.grading.lede" class="case-lede">Which parts of a grade should AI decide?</p><p data-i18n="study.grading.summary" class="case-summary">I designed and built an assessment workflow for programming assignments from end to end. It turns assignment sheets into rubrics, runs code in Docker, and drafts feedback for a lecturer to review.</p><div class="case-actions">
+            <a class="case-button case-button-primary" href="#story" data-i18n="study.read">Explore the case study</a>
+          </div></div>
         </div>
         <figure class="study-cover">
           <img src="images/project/robustabgabe.webp" width="1600" height="786" alt="Automated Grading project overview" fetchpriority="high" decoding="async" />
@@ -68,8 +70,8 @@
       </section>
       <section class="case-story" id="story">
         <div class="case-container case-story-grid">
-          <div><h2 data-i18n="study.grading.problemTitle">Make grading inspectable.</h2></div>
-          <div class="case-story-copy"><p data-i18n="study.grading.problem">A programming submission can contain working code, failing tests, and written explanations. These need different kinds of assessment. I built a workflow that keeps test evidence, rubric criteria, and feedback together, with a lecturer making the final decision.</p></div>
+          <div><h2 data-i18n="study.grading.problemTitle">A good explanation can accompany broken code.</h2></div>
+          <div class="case-story-copy"><p data-i18n="study.grading.problem">A student can describe the right algorithm and still miss an edge case. I wanted a lecturer to see both facts when reviewing a submission. I split the rubric into criteria so a persuasive explanation could earn its own credit without changing the test score.</p></div>
         </div>
       </section>
       <section class="study-workflow" aria-labelledby="workflow-heading">
@@ -111,33 +113,29 @@
       </section>
       <section class="study-contributions">
         <div class="case-container">
-          <h2 data-i18n="study.grading.contributionTitle">Built from end to end.</h2>
+          <h2 data-i18n="study.grading.contributionTitle">Before the first submission</h2>
           <div class="study-contribution-list">
             <article>
-              <h3 data-i18n="study.grading.contribution0.title">Design both sides</h3>
-              <p data-i18n="study.grading.contribution0.body">Designed and implemented student submission flows and the lecturer workspace: module selection, assignment setup, rubric editing, review queues, and result history.</p>
+              <h3 data-i18n="study.grading.contribution0.title">Make the expected interface visible</h3>
+              <p data-i18n="study.grading.contribution0.body">A correct solution can fail a test because the student named a function differently. I built a checklist of required classes and functions from the lecturer’s tests and assignment sheet. Students see the names they need without seeing the test assertions or expected answers.</p>
             </article>
             <article>
-              <h3 data-i18n="study.grading.contribution1.title">Build the assessment pipeline</h3>
-              <p data-i18n="study.grading.contribution1.body">Implemented the LangGraph pipeline, structured rubric parsing, Python and Java test execution, selective model assessment, and evidence verification behind a FastAPI backend.</p>
-            </article>
-            <article>
-              <h3 data-i18n="study.grading.contribution2.title">Make results reviewable</h3>
-              <p data-i18n="study.grading.contribution2.body">Connected test evidence and criterion-level feedback to the review interface. Preserved deterministic scoring and made uncertain or disputed criteria visible for lecturer review.</p>
+              <h3 data-i18n="study.grading.contribution1.title">Flag disagreements at the source</h3>
+              <p data-i18n="study.grading.contribution1.body">When the PDF and the tests disagree, guessing a name would pass the ambiguity on to every student. The lecturer can see where each requirement came from, correct it and save the reviewed rubric. Until then, students see a draft label.</p>
             </article>
           </div>
         </div>
       </section>
       <section class="case-story study-engineering">
         <div class="case-container">
-          <div class="case-story-grid"><div><h2 data-i18n="study.grading.engineeringTitle">Two kinds of assessment.</h2></div><div class="case-story-copy"><p data-i18n="study.grading.engineering">Test-based criteria use deterministic scoring. Written answers and failure explanations use the model selectively. LangGraph coordinates the stages; FastAPI serves the API and web interface. Keeping these responsibilities separate makes it possible to inspect how a draft was produced.</p></div></div>
+          <div class="case-story-grid"><div><h2 data-i18n="study.grading.engineeringTitle">Where the model stops</h2></div><div class="case-story-copy"><p data-i18n="study.grading.engineering">Suppose a criterion is worth eight points and three of four runnable tests pass. The test runner awards six points. The model can explain the failure, but it cannot revise that six. I kept this calculation separate from the language model in the LangGraph workflow.</p></div></div>
           <ol class="study-architecture" aria-label="Architecture overview"><li data-i18n="study.grading.architecture0">Web workspace</li><li data-i18n="study.grading.architecture1">FastAPI</li><li data-i18n="study.grading.architecture2">LangGraph</li><li data-i18n="study.grading.architecture3">Docker tests / LLM</li><li data-i18n="study.grading.architecture4">Lecturer approval</li></ol>
         </div>
       </section>
       <section class="case-close">
         <div class="case-container case-close-grid">
-          <div><h2 data-i18n="study.grading.statusTitle">A working assessment MVP.</h2><p data-i18n="study.grading.status">The core parse, execute, and grade flow works end to end for Python, Java, and written answers. This remains a university MVP with lecturer review. Production authentication and infrastructure self-healing are outside the implemented core described here.</p></div>
-          <aside class="case-next"><span data-i18n="study.nextProject">Next project</span><a href="alur-sekolah.html">Alur Sekolah ↗</a></aside>
+          <div><h2 data-i18n="study.grading.statusTitle">A working assessment MVP.</h2><p data-i18n="study.grading.status">The university MVP handles Python, Java and written responses through lecturer review. Production authentication remains outside the prototype.</p></div>
+          <aside class="case-next"><span data-i18n="study.next">Next case study</span><a href="alur-sekolah.html">Alur Sekolah ↗</a></aside>
         </div>
       </section>
     </main>

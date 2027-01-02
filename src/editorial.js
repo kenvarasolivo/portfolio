@@ -41,6 +41,8 @@ function applyLanguage(lang) {
   language = lang;
   document.documentElement.lang = lang;
   document.querySelector('.archive-view')?.setAttribute('aria-label', lang === 'de' ? 'Ansicht' : 'View');
+  document.querySelector('.archive-filters')?.setAttribute('aria-label', lang === 'de' ? 'Projekte nach Kategorie filtern' : 'Filter projects by category');
+  document.querySelector('[data-project-sort]')?.setAttribute('aria-label', lang === 'de' ? 'Projekte sortieren' : 'Sort projects');
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const value = translations[element.dataset.i18n]?.[lang];
     if (value != null) element.innerHTML = value;
@@ -78,8 +80,7 @@ function filterProjects(filter) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
   });
   document.querySelectorAll("[data-category]").forEach(card => {
-    const { context } = card.dataset;
-    card.hidden = filter === "all" ? context === "fun" : context !== filter;
+    card.hidden = filter !== "all" && card.dataset.category !== filter;
   });
   updateGroups();
   updateCount();
