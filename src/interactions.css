@@ -131,11 +131,39 @@
   --blue: #91c5ff;
   --row-line: #34404f;
 }
+.work-section.is-list .section-heading {
+  align-items: center;
+  margin-bottom: 24px;
+}
+.work-section.is-list .section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blue);
+  font-size: clamp(20px, 1.65vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.work-section.is-list .section-heading h2::before {
+  content: "";
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
 .work-section.is-list .section-heading a {
-  color: var(--on-dark-secondary);
+  color: var(--on-dark);
+  border: 1px solid #485669;
+  padding: 10px 16px;
+  gap: 12px;
+  font-size: 14px;
+  transition: color 0.2s, border-color 0.2s;
 }
 .work-section.is-list .section-heading a:hover {
   color: var(--blue);
+  border-color: currentColor;
 }
 .home-page .personal-preview {
   padding-top: clamp(72px, 9vw, 140px);
@@ -488,14 +516,17 @@
     padding-top: 56px;
   }
   .work-section.is-list .section-heading {
-    align-items: center;
+    margin-bottom: 16px;
     gap: 10px;
   }
   .work-section.is-list .section-heading h2 {
-    font-size: clamp(26px, 7vw, 34px);
+    gap: 8px;
+    font-size: 18px;
   }
   .work-section.is-list .section-heading a {
     flex: none;
+    padding-inline: 10px;
+    font-size: 13px;
     gap: 5px;
   }
 }
